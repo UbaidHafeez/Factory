@@ -1,0 +1,2889 @@
+<!DOCTYPE html>
+<!-- Build: 2026-02-12 -->
+<html lang="en" class="antialiased">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z5BRT5ZZVQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-Z5BRT5ZZVQ');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paint Factory Professional System</title>
+
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+
+  <style>
+    /* Global Styles & Animations */
+    :root {
+      --bg: #fdfdff;
+      --surface: #ffffff;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-glow: rgba(79, 70, 229, 0.15);
+      --accent: #0ea5e9;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --radius-sm: 0.5rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-xl: 1.5rem;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--slate-900);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    /* Professional Animations */
+    @keyframes revealUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes revealScale {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes pulseSoft {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -200% 0;
+      }
+
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    .reveal-up {
+      animation: revealUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .reveal-scale {
+      animation: revealScale 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .stagger-1 {
+      animation-delay: 0.05s;
+    }
+
+    .stagger-2 {
+      animation-delay: 0.1s;
+    }
+
+    .stagger-3 {
+      animation-delay: 0.15s;
+    }
+
+    .stagger-4 {
+      animation-delay: 0.2s;
+    }
+
+    /* Custom Scrollbar (Professional) */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--slate-300);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--slate-400);
+    }
+
+    /* High Fidelity Glassmorphism */
+    .glass-pro {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .glass-dark {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Pro UI Elements */
+    .active-nav {
+      background: var(--primary-glow) !important;
+      color: var(--primary) !important;
+      border-color: var(--primary-glow) !important;
+      font-weight: 600;
+    }
+
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-glow);
+    }
+
+    .btn-pro {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      border-radius: var(--radius-lg);
+      touch-action: manipulation;
+      /* Mobile optimized */
+    }
+
+    .btn-pro:active {
+      transform: scale(0.97);
+    }
+
+    /* Mobile Enhancements */
+    @media (max-width: 768px) {
+      .mobile-safe-area {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      .mobile-action-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        border-top: 1px solid var(--slate-200);
+        padding: 0.75rem 1rem;
+        z-index: 40;
+        display: flex;
+        gap: 0.75rem;
+      }
+
+      .touch-target {
+        min-height: 48px;
+        min-width: 48px;
+      }
+    }
+
+    /* Skeleton Loading Effect */
+    .skeleton {
+      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite linear;
+    }
+
+    /* Print Configuration Corrected */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+
+      #invoiceDetailModal,
+      #invoiceDetailModal * {
+        visibility: visible;
+      }
+
+      #invoiceDetailModal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white;
+        margin: 0;
+        padding: 0;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AI Scan Engine (OCR.space) Inline -->
+  <script>
+    // OCR.space API key - provided by user
+    const DEFAULT_OCR_KEY = 'K86006989888957';
+
+    // Use window object for all config
+    window.OCR_API_KEY = window.OCR_API_KEY || DEFAULT_OCR_KEY;
+
+    /**
+     * Converts a file to a resized base64 string for OCR processing.
+     */
+    async function convertImageToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+
+        img.onload = () => {
+          const maxSize = 2000; // Increased resolution for better OCR
+          let { width, height } = img;
+
+          if (width > height) {
+            if (width > maxSize) {
+              height *= maxSize / width;
+              width = maxSize;
+            }
+          } else {
+            if (height > maxSize) {
+              width *= maxSize / height;
+              height = maxSize;
+            }
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const resizedBase64 = canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
+          resolve(resizedBase64);
+        };
+
+        img.onerror = reject;
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    /**
+     * Calls the OCR.space API to extract text from a base64 image.
+     */
+    async function callOcrApi(base64Image) {
+      const isUrduMode = window.currentLang === 'ur';
+
+      const formData = new FormData();
+      formData.append('apikey', window.OCR_API_KEY);
+      formData.append('base64Image', `data:image/jpeg;base64,${base64Image}`);
+
+      if (isUrduMode) {
+        console.log("🌐 Using Strong Urdu OCR Engine (urd/Engine 1)");
+        formData.append('language', 'urd');
+        formData.append('OCREngine', '1');
+        formData.append('scale', 'true');             // Engine 1 needs scaling for Urdu script
+        formData.append('detectOrientation', 'true');
+      } else {
+        console.log("🌐 Using Perfect English OCR Engine (eng/Engine 2)");
+        formData.append('language', 'eng');
+        formData.append('OCREngine', '2');
+        // NOTE: Engine 2 often fails if scale=true is forced manually
+        formData.append('isOverlayRequired', 'false');
+      }
+
+      formData.append('isTable', 'false');
+
+      const response = await fetch('https://api.ocr.space/parse/image', {
+        method: 'POST',
+        body: formData
+      });
+
+      if (!response.ok) {
+        throw new Error(`OCR API Error: ${response.status} ${response.statusText}`);
+      }
+
+      const data = await response.json();
+
+      if (data.IsErroredOnProcessing) {
+        throw new Error(data.ErrorMessage || 'OCR processing failed');
+      }
+
+      return data.ParsedResults?.[0]?.ParsedText || "";
+    }
+
+    /**
+     * Heuristic-based parser: Intelligent Segmenting
+     * Handles cases where multiple products appear on one line.
+     */
+    function parseOcrText(text) {
+      if (!text) return [];
+
+      // 1. Clean up text and split by common delimiters or logical breaks
+      const rawText = text.replace(/,/g, ' ');
+      const potentialLines = rawText.split(/\r?\n/);
+      const items = [];
+
+      for (let block of potentialLines) {
+        block = block.trim();
+        if (!block) continue;
+
+        const segments = block.split(/(\d+)/).filter(s => s.trim().length > 0);
+
+        let currentQty = 1;
+        let currentName = "";
+
+        for (let i = 0; i < segments.length; i++) {
+          const seg = segments[i].trim();
+          const numMatch = seg.match(/^\d+$/);
+
+          if (numMatch) {
+            const val = parseInt(seg, 10);
+            if (currentName) {
+              items.push({ name: currentName.trim(), qty: val });
+              currentName = "";
+              currentQty = 1;
+            } else {
+              currentQty = val;
+            }
+          } else {
+            if (currentName) {
+              currentName += " " + seg;
+            } else {
+              currentName = seg;
+            }
+            if (i === segments.length - 1 && currentName) {
+              items.push({ name: currentName.trim(), qty: currentQty });
+            }
+          }
+        }
+      }
+      return items.filter(it => it.name.length > 1);
+    }
+
+    /**
+     * Main entry point for processing a scanned image.
+     */
+    async function processScanImage(file) {
+      if (!file || !file.type || !file.type.startsWith('image/')) {
+        throw new Error('Invalid file type. Please select an image.');
+      }
+      const base64 = await convertImageToBase64(file);
+      console.log('📤 Sending to OCR.space...');
+      const rawText = await callOcrApi(base64);
+      console.log('📄 OCR Text:', rawText);
+      if (!rawText || rawText.trim().length < 2) {
+        throw new Error('No text detected in image. Please try a clearer photo.');
+      }
+      const items = parseOcrText(rawText);
+      if (items.length === 0) {
+        throw new Error('No items identified in the text. Try a clearer image.');
+      }
+      return items;
+    }
+
+    // Expose processScanImage to window
+    window.processScanImage = processScanImage;
+
+    /**
+     * UI Handler for the AI Scan button
+     */
+    window.handleAiScan = async function (inputElement) {
+      // Helper: Levenshtein Distance for fuzzy matching
+      const levenshtein = (a, b) => {
+        const matrix = [];
+        for (let i = 0; i <= b.length; i++) { matrix[i] = [i]; }
+        for (let j = 0; j <= a.length; j++) { matrix[0][j] = j; }
+        for (let i = 1; i <= b.length; i++) {
+          for (let j = 1; j <= a.length; j++) {
+            if (b.charAt(i - 1) == a.charAt(j - 1)) {
+              matrix[i][j] = matrix[i - 1][j - 1];
+            } else {
+              matrix[i][j] = Math.min(matrix[i - 1][j - 1] + 1, Math.min(matrix[i][j - 1] + 1, matrix[i - 1][j] + 1));
+            }
+          }
+        }
+        return matrix[b.length][a.length];
+      };
+
+      const file = inputElement.files[0];
+      if (!file) return;
+
+      const btn = document.getElementById('aiScanBtn');
+      const originalHTML = btn.innerHTML;
+
+      try {
+        btn.disabled = true;
+        btn.innerHTML = `<iconify-icon icon="lucide:loader-2" width="20" class="animate-spin"></iconify-icon>`;
+
+        console.log('🔍 Starting OCR scan...');
+        const detectedItems = await processScanImage(file);
+        console.log('✅ Scan complete. Detected:', detectedItems);
+
+        if (typeof window.addToCart === 'function') {
+          let addedCount = 0;
+          const products = window.products || [];
+          if (products.length === 0) throw new Error('Inventory is empty or not yet loaded.');
+
+          const stopWords = ['order', 'invoice', 'bill', 'total', 'date', 'customer', 'name', 'items', 'quantity', 'price'];
+
+          for (const item of detectedItems) {
+            const scanName = item.name.toLowerCase().trim();
+            if (stopWords.some(sw => scanName === sw) || scanName.length < 2) continue;
+
+            const hasUrdu = /[\u0600-\u06FF]/.test(scanName);
+            const normalize = (s) => {
+              if (!s) return "";
+              return s.toLowerCase()
+                .replace(/[\u0643\u06AA]/g, '\u06a9')
+                .replace(/[\u064a\u0649\u0626]/g, '\u06cc')
+                .replace(/[\u0647\u0629]/g, '\u06c1')
+                .replace(/[^\s\w\d\u0600-\u06FF]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+            };
+
+            const normalizedScan = normalize(scanName);
+            if (!normalizedScan && !hasUrdu) continue;
+
+            const product = products.find(p => {
+              const nameEn = (p.name_en || "").toLowerCase();
+              const nameUr = (p.name_ur || "").toLowerCase();
+              const prodId = (p.id || "").toLowerCase();
+              const normalizedEn = normalize(nameEn);
+              const normalizedUr = normalize(nameUr);
+              if (normalizedEn.includes(normalizedScan) || normalizedUr.includes(normalizedScan)) return true;
+              if (normalizedScan.length >= 2 && prodId.includes(normalizedScan)) return true;
+              const scanWords = normalizedScan.split(/\s+/).filter(w => w.length >= 2);
+              if (scanWords.length > 0 && scanWords.some(sw => normalizedEn.includes(sw) || normalizedUr.includes(sw))) return true;
+
+              // 5. Fuzzy Match (Levenshtein) - Allow up to 2 typos for medium words
+              if (normalizedScan.length > 4) {
+                const distEn = levenshtein(normalizedEn, normalizedScan);
+                const distUr = levenshtein(normalizedUr, normalizedScan);
+                if (distEn <= 2 || distUr <= 2) return true;
+              }
+
+              return false;
+            });
+
+            if (product) {
+              window.addToCart(product.id, item.qty);
+              addedCount++;
+            } else {
+              console.warn(`❌ No match found for: "${scanName}" (Normalized: "${normalizedScan}")`);
+            }
+          }
+
+          if (addedCount > 0) {
+            if (typeof window.showToast === 'function') window.showToast(`✅ Added ${addedCount} item(s)!`, 'success');
+            else alert(`✅ Added ${addedCount} item(s)!`);
+          } else {
+            console.log("Create Mapping Help:", products.map(p => `${p.name_en} | ${p.name_ur || ''}`).join('\n'));
+            if (typeof window.showToast === 'function') window.showToast('⚠️ No items matched. Check console for details.', 'warning');
+            else alert('⚠️ No matching items found.');
+          }
+        }
+      } catch (error) {
+        console.error('OCR Scan Error:', error);
+        if (typeof window.showToast === 'function') window.showToast(`❌ Scan failed: ${error.message}`, 'error');
+        else alert(`❌ Scan failed: ${error.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+        inputElement.value = '';
+      }
+    };
+  </script>
+
+  <script>
+    // Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyA1oDRBTEeAMI8ZIfcQHkCE1eTFQfUz_OA",
+      authDomain: "paint-factory-8ad1c.firebaseapp.com",
+      projectId: "paint-factory-8ad1c",
+      storageBucket: "paint-factory-8ad1c.firebasestorage.app",
+      messagingSenderId: "459354935522",
+      appId: "1:459354935522:web:69e288d709385c50f08ebb",
+      measurementId: "G-Z5BRT5ZZVQ"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    window.db = firebase.firestore();
+    window.auth = firebase.auth();
+  </script>
+</head>
+
+<body class="bg-slate-50 text-slate-900 min-h-screen selection:bg-indigo-100 selection:text-indigo-900 overflow-hidden">
+
+  <!-- Login Screen -->
+  <div id="login-screen" class="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950 overflow-hidden">
+    <!-- Animated Background -->
+    <div class="absolute inset-0 opacity-20">
+      <div
+        class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-indigo-600 rounded-full blur-[120px] animate-pulse">
+      </div>
+      <div
+        class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-violet-600 rounded-full blur-[120px] animate-pulse"
+        style="animation-delay: 2s"></div>
+    </div>
+
+    <div class="relative w-full max-w-md p-8 animate-fade-in">
+      <div
+        class="bg-white/10 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+        <!-- Branding -->
+        <div class="flex flex-col items-center mb-10">
+          <div
+            class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-indigo-500/20 mb-4 transition-transform hover:scale-110 duration-500">
+            PF
+          </div>
+          <h2 class="text-2xl font-bold text-white tracking-tight" id="auth-title">Welcome Back</h2>
+          <p class="text-slate-400 text-sm mt-1 text-center" id="auth-subtitle">Sign in to manage Paint Factory <br>
+            Professional System</p>
+        </div>
+
+        <!-- Form -->
+        <div class="space-y-4">
+          <!-- Full Name (Only for Registration) -->
+          <div class="space-y-1.5" id="register-fields-extra" style="display: none;">
+            <label class="text-[9px] font-bold uppercase tracking-widest text-slate-400 ml-1 block">Full Name</label>
+            <div class="relative group">
+              <iconify-icon icon="lucide:user-plus"
+                class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-indigo-400 transition-colors"></iconify-icon>
+              <input type="text" id="reg-fullname" placeholder="John Doe"
+                class="w-full pl-11 pr-4 py-2.5 bg-slate-800/50 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all placeholder:text-slate-600">
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-[9px] font-bold uppercase tracking-widest text-slate-400 ml-1 block">Username</label>
+            <div class="relative group">
+              <iconify-icon icon="lucide:at-sign"
+                class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-indigo-400 transition-colors"></iconify-icon>
+              <input type="text" id="login-username" placeholder="username123"
+                class="w-full pl-11 pr-4 py-2.5 bg-slate-800/50 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all placeholder:text-slate-600">
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-[9px] font-bold uppercase tracking-widest text-slate-400 ml-1 block">Password</label>
+            <div class="relative group">
+              <iconify-icon icon="lucide:lock"
+                class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-indigo-400 transition-colors"></iconify-icon>
+              <input type="password" id="login-password" placeholder="••••••••"
+                class="w-full pl-11 pr-12 py-2.5 bg-slate-800/50 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all placeholder:text-slate-600">
+              <button onclick="togglePasswordVisibility()"
+                class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition-colors">
+                <iconify-icon id="pass-eye" icon="lucide:eye" width="16"></iconify-icon>
+              </button>
+            </div>
+          </div>
+
+          <!-- Extended Fields (Only for Registration) -->
+          <div class="space-y-3" id="register-fields-more" style="display: none;">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <label class="text-[9px] font-bold uppercase tracking-widest text-slate-400 ml-1 block">Date of
+                  Birth</label>
+                <input type="date" id="reg-dob"
+                  class="w-full px-3 py-2 bg-slate-800/50 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+              </div>
+              <div class="space-y-1.5">
+                <label class="text-[9px] font-bold uppercase tracking-widest text-slate-400 ml-1 block">Phone</label>
+                <input type="text" id="reg-phone" placeholder="0300..."
+                  class="w-full px-4 py-2 bg-slate-800/50 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all placeholder:text-slate-600">
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-[9px] font-bold uppercase tracking-widest text-slate-400 ml-1 block">Address</label>
+              <textarea id="reg-address" placeholder="Store/Home Address" rows="2"
+                class="w-full px-4 py-2 bg-slate-800/50 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all placeholder:text-slate-600 resize-none"></textarea>
+            </div>
+          </div>
+
+          <button onclick="handleAuthSubmit()" id="auth-submit-btn"
+            class="w-full py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-2xl font-semibold shadow-lg shadow-indigo-600/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2 mt-2">
+            <span id="auth-btn-text">Sign In</span>
+            <iconify-icon icon="lucide:arrow-right" width="18"></iconify-icon>
+          </button>
+        </div>
+
+        <div id="login-error"
+          class="hidden mt-6 p-4 bg-rose-500/10 border border-rose-500/20 rounded-xl flex items-center gap-3 animate-slide-up">
+          <iconify-icon icon="lucide:alert-circle" class="text-rose-500" width="18"></iconify-icon>
+          <p class="text-xs text-rose-200 font-medium" id="error-message">Invalid credentials</p>
+        </div>
+
+        <div class="mt-8 text-center">
+          <button onclick="toggleAuthMode()"
+            class="text-xs text-slate-400 hover:text-indigo-400 transition-colors font-medium">
+            <span id="toggle-text-1">New to system?</span>
+            <span id="toggle-text-2" class="text-indigo-500 font-bold ml-1">Create an account</span>
+          </button>
+        </div>
+      </div>
+      <p class="text-center text-slate-500 text-xs mt-8" id="auth-footer-hint">Cloud Secured System</p>
+    </div>
+  </div>
+
+  <div id="app-content" class="hidden min-h-screen flex flex-col md:flex-row overflow-hidden">
+
+    <!-- Mobile Header -->
+    <header
+      class="md:hidden flex items-center justify-between px-4 py-4 bg-white border-b border-slate-100 sticky top-0 z-50">
+      <div class="flex items-center gap-2.5">
+        <div
+          class="w-9 h-9 bg-gradient-to-br from-indigo-500 to-indigo-700 rounded-xl flex items-center justify-center text-white font-black text-xs shadow-lg shadow-indigo-100">
+          PF</div>
+        <span class="font-black tracking-tight text-slate-800">Paint<span class="text-indigo-600">Factory</span></span>
+      </div>
+      <button
+        onclick="document.getElementById('mobile-nav').classList.remove('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.remove('hidden')"
+        class="w-10 h-10 flex items-center justify-center hover:bg-slate-50 rounded-xl text-slate-500 transition-colors">
+        <iconify-icon icon="lucide:menu" width="22"></iconify-icon>
+      </button>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <div id="sidebar-backdrop"
+      onclick="document.getElementById('mobile-nav').classList.add('-translate-x-full'); this.classList.add('hidden')"
+      class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 hidden md:hidden transition-all"></div>
+    <nav id="mobile-nav"
+      class="fixed left-0 top-0 h-screen w-72 bg-white border-r border-slate-200 z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-500 cubic-bezier(0.16, 1, 0.3, 1) md:static md:flex md:flex-col shadow-2xl md:shadow-none">
+      <div class="p-8 pb-4 flex flex-col h-full">
+        <div class="flex items-center gap-3.5 mb-10">
+          <div
+            class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-indigo-800 rounded-xl flex items-center justify-center text-white font-black tracking-tighter shadow-xl shadow-indigo-100">
+            PF
+          </div>
+          <div>
+            <h1 class="font-bold text-slate-900 tracking-tight leading-none text-base">PaintFactory</h1>
+            <span class="text-[10px] text-indigo-500 font-black uppercase tracking-widest mt-1 block">Pro
+              Dashboard</span>
+          </div>
+        </div>
+
+        <div class="space-y-1.5 contents">
+          <div class="px-3 mb-3">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Main Console</span>
+          </div>
+          <button onclick="switchTab('dashboard')" id="nav-dashboard"
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold transition-all active-nav">
+            <iconify-icon icon="lucide:layout-dashboard" width="20"></iconify-icon>
+            Create New Bill
+          </button>
+          <button onclick="switchTab('orders')" id="nav-orders"
+            class="w-full flex items-center gap-3.5 px-4 py-3 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 rounded-xl text-sm font-semibold transition-all border border-transparent">
+            <iconify-icon icon="lucide:message-square-text" width="20"></iconify-icon>
+            Customer Orders
+            <span id="ordersBadge"
+              class="ml-auto bg-rose-500 text-white text-[9px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+          <button onclick="switchTab('history')" id="nav-history"
+            class="w-full flex items-center gap-3.5 px-4 py-3 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 rounded-xl text-sm font-semibold transition-all border border-transparent">
+            <iconify-icon icon="lucide:clipboard-list" width="20"></iconify-icon>
+            History & Payments
+          </button>
+
+          <div class="px-3 mb-3 mt-8">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Store Management</span>
+          </div>
+          <button onclick="switchTab('clients')" id="nav-clients"
+            class="w-full flex items-center gap-3.5 px-4 py-3 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 rounded-xl text-sm font-semibold transition-all border border-transparent">
+            <iconify-icon icon="lucide:users" width="20"></iconify-icon>
+            Clients Directory
+          </button>
+          <button onclick="switchTab('inventory')" id="nav-inventory"
+            class="w-full flex items-center gap-3.5 px-4 py-3 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 rounded-xl text-sm font-semibold transition-all border border-transparent">
+            <iconify-icon icon="lucide:package-search" width="20"></iconify-icon>
+            Paint Inventory
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-auto p-4 border-t border-slate-100">
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 flex items-center gap-3 group/user">
+          <div
+            class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs font-semibold shadow-sm overflow-hidden">
+            <span id="user-initials">AD</span>
+          </div>
+          <div class="flex-1 min-w-0 text-left">
+            <p class="text-sm font-medium text-slate-900 truncate" id="user-display-name">Admin User</p>
+            <p class="text-[10px] text-slate-500 truncate" id="user-role">Administrator</p>
+          </div>
+          <button onclick="handleLogout()"
+            class="p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all" title="Logout">
+            <iconify-icon icon="lucide:log-out" width="18"></iconify-icon>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <!-- FIX: Removed md:ml-64 because the sidebar is static on desktop, so margin made a huge gap -->
+    <main class="flex-1 h-[calc(100vh-57px)] md:h-screen flex overflow-hidden bg-slate-50/50 relative">
+
+      <!-- DASHBOARD VIEW -->
+      <div id="view-dashboard" class="flex flex-col md:flex-row w-full h-full animate-fade-in transition-all">
+        <!-- Left: Item Selection -->
+        <div class="flex-1 flex flex-col h-full relative">
+          <div class="px-6 py-5 border-b border-slate-200 glass-header sticky top-0 z-20">
+            <div class="flex justify-between items-center mb-4">
+              <div class="text-left">
+                <h2 class="text-lg font-semibold tracking-tight text-slate-900">Products</h2>
+                <p class="text-xs text-slate-500">Select paints to add to invoice.</p>
+              </div>
+              <div class="flex items-center gap-1 bg-slate-100/80 p-1 rounded-lg border border-slate-200">
+                <button onclick="setLanguage('en')" id="lang-en"
+                  class="px-3 py-1 bg-white rounded-md shadow-sm text-xs font-medium text-slate-900 transition-all">EN</button>
+                <button onclick="setLanguage('ur')" id="lang-ur"
+                  class="px-3 py-1 text-slate-500 hover:text-slate-900 text-xs font-medium font-urdu transition-all">اردو</button>
+              </div>
+            </div>
+
+            <div class="relative group max-w-lg">
+              <iconify-icon icon="lucide:search"
+                class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors"
+                width="18" stroke-width="1.5"></iconify-icon>
+              <input type="text" id="productSearch" oninput="renderGrid()" placeholder="Search products..."
+                class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all placeholder:text-slate-400">
+            </div>
+          </div>
+
+          <div class="flex-1 overflow-y-auto p-4 md:p-6 scroll-smooth">
+            <div id="statsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"></div>
+            <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4 pb-20 md:pb-6" id="productGrid">
+              <!-- JS Injected -->
+            </div>
+            <!-- JS Injected -->
+          </div>
+        </div>
+
+        <!-- Mobile Specific Floating Toggle (Fixed on Right Edge) -->
+        <button onclick="toggleCartSidebar()"
+          class="md:hidden fixed right-0 top-1/2 -translate-y-1/2 w-8 h-16 bg-white border-y border-l border-slate-200 rounded-l-xl shadow-lg flex items-center justify-center text-slate-500 hover:text-indigo-600 transition-all z-40 active:scale-95">
+          <iconify-icon icon="lucide:chevron-left" width="24" class="animate-pulse"></iconify-icon>
+          <span id="cartCountBadgeMobile"
+            class="absolute -top-2 -left-2 bg-rose-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white hidden shadow-sm">0</span>
+        </button>
+        <!-- Cart Sidebar (Right side of Dashboard) -->
+        <div id="cartSidebar"
+          class="fixed md:relative inset-y-0 right-0 w-[90%] md:w-[400px] bg-white border-l border-slate-200 flex flex-col h-full shadow-2xl md:shadow-none z-50 md:z-30 transform translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out group/sidebar">
+
+          <!-- Sidebar Toggle Button (Unified Mobile & Desktop) -->
+          <button onclick="toggleCartSidebar()"
+            class="absolute -left-6 top-1/2 -translate-y-1/2 w-6 h-12 bg-white border border-slate-200 rounded-l-lg shadow-md flex items-center justify-center text-slate-400 hover:text-indigo-600 transition-all z-50">
+            <iconify-icon id="cartToggleIcon" icon="lucide:chevron-right" width="16"
+              class="transition-transform duration-300"></iconify-icon>
+          </button>
+
+
+          <div id="sidebarInner" class="flex flex-col h-full bg-white transition-opacity duration-300 overflow-hidden">
+            <div class="p-5 border-b border-slate-100 bg-slate-50/30 text-left">
+              <!-- Mobile Close Button (Consistent with Desktop Toggle) -->
+              <div class="md:hidden flex justify-between items-center mb-4">
+                <h3 class="font-bold text-slate-900">Current Bill</h3>
+                <button onclick="toggleCartSidebar()"
+                  class="p-2 bg-slate-100 rounded-full text-slate-600 hover:bg-slate-200">
+                  <!-- Using the same chevron icon for consistency, rotated for 'close' effect -->
+                  <iconify-icon icon="lucide:chevron-right" width="24" class="rotate-180"></iconify-icon>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between mb-3">
+                <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Bill To</label>
+                <span class="text-xs text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full font-medium"
+                  id="billNo">#INV-...</span>
+              </div>
+              <div class="space-y-2">
+                <div class="relative group">
+                  <select id="clientSelect" onchange="toggleWalkInInput(this.value)"
+                    class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm text-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 outline-none transition-all">
+                    <option value="">Select Customer...</option>
+                    <option value="walkin" class="bg-indigo-50 font-bold">✨ One-time Buyer / Walk-in</option>
+                  </select>
+                </div>
+                <div id="walkInContainer" class="hidden animate-fade-in group relative">
+                  <iconify-icon icon="lucide:user" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                    width="14"></iconify-icon>
+                  <input type="text" id="walkInName" placeholder="Enter Buyer Name..."
+                    class="w-full pl-9 pr-3 py-2 bg-indigo-50/30 border border-indigo-200 rounded-lg text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 outline-none transition-all">
+                </div>
+                <div class="flex gap-2">
+                  <input type="date" id="billDate"
+                    class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-500 outline-none">
+                  <select id="billStatus"
+                    class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-500 outline-none">
+                    <option value="paid">✅ Paid (Full)</option>
+                    <option value="pending">⏳ Pending</option>
+                    <option value="credit">💳 On Credit</option>
+                    <option value="partial">🌓 Partial Pay</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-2" id="cartContainer">
+              <div id="emptyCart" class="h-full flex flex-col items-center justify-center text-slate-400">
+                <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-3">
+                  <iconify-icon icon="lucide:shopping-bag" width="24" stroke-width="1.0"
+                    class="text-slate-300"></iconify-icon>
+                </div>
+                <p class="text-sm font-medium">Cart is empty</p>
+                <p class="text-xs mt-1">Select items to begin</p>
+              </div>
+              <div id="cartList" class="hidden flex flex-col gap-1 p-2"></div>
+            </div>
+
+            <div class="p-5 bg-slate-50 border-t border-slate-200 text-left">
+              <div class="space-y-2 mb-4">
+                <div class="flex justify-between text-xs text-slate-500">
+                  <span>Subtotal</span>
+                  <span class="font-mono text-slate-700" id="subtotalDisplay">Rs 0</span>
+                </div>
+                <!-- GST Removed -->
+                <div class="flex justify-between items-center pt-3 border-t border-slate-200">
+                  <span class="text-sm font-semibold text-slate-900">Total Payable</span>
+                  <span class="text-xl font-bold text-indigo-600 tracking-tight font-mono" id="totalDisplay">Rs 0</span>
+                </div>
+              </div>
+
+
+
+              <div class="grid grid-cols-4 gap-2">
+                <button id="aiScanBtn" onclick="document.getElementById('aiScanInput').click()"
+                  class="col-span-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition-colors"
+                  title="Scan Notepad with AI">
+                  <iconify-icon icon="lucide:sparkles" width="20"></iconify-icon>
+                </button>
+                <input type="file" id="aiScanInput" accept="image/*" capture="environment" class="hidden"
+                  onchange="handleAiScan(this)">
+
+                <button
+                  class="col-span-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 text-sm font-medium transition-colors">
+                  <iconify-icon icon="lucide:printer" width="16"></iconify-icon>
+                </button>
+                <button onclick="saveInvoice()" id="checkoutBtn"
+                  class="col-span-2 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-indigo-600 text-white text-sm font-medium transition-all shadow-lg shadow-slate-900/10 hover:shadow-indigo-600/20 active:scale-95">
+                  <span>Checkout</span>
+                  <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div> <!-- End of cartSidebar -->
+      </div> <!-- End of view-dashboard -->
+
+      <!-- HISTORY VIEW -->
+      <div id="view-history" class="hidden flex flex-col w-full h-full p-6 overflow-y-auto animate-fade-in text-left">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-6">
+          <div>
+            <h2 class="text-xl font-semibold text-slate-900 tracking-tight">Invoice History</h2>
+            <p class="text-sm text-slate-500 mt-1">Manage and view past transactions.</p>
+          </div>
+          <div class="relative group w-full md:w-80">
+            <iconify-icon icon="lucide:search"
+              class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors"
+              width="18"></iconify-icon>
+            <input type="text" id="historySearch" oninput="renderHistory()" placeholder="Search by customer name..."
+              class="w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-sm text-left min-w-[600px]">
+            <thead class="text-xs text-slate-500 uppercase bg-slate-50/50 border-b border-slate-100">
+              <tr>
+                <th class="px-6 py-4 font-medium">Invoice ID</th>
+                <th class="px-6 py-4 font-medium">Client</th>
+                <th class="px-6 py-4 font-medium">Date</th>
+                <th class="px-6 py-4 font-medium">Status</th>
+                <th class="px-6 py-4 font-medium">Amount</th>
+                <th class="px-6 py-4 font-medium text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="historyTable" class="divide-y divide-slate-100">
+              <!-- JS Injected -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CLIENTS VIEW -->
+      <div id="view-clients" class="hidden flex flex-col w-full h-full p-6 overflow-y-auto animate-fade-in text-left">
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <h2 class="text-xl font-semibold text-slate-900 tracking-tight">Client Directory</h2>
+            <p class="text-sm text-slate-500 mt-1">Manage customer records and contacts.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="fetchData()"
+              class="px-3 py-2 border border-slate-200 text-slate-600 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors flex items-center gap-2">
+              <iconify-icon icon="lucide:refresh-cw" width="16"></iconify-icon>
+            </button>
+            <button onclick="openClientModal()"
+              class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition-colors flex items-center gap-2 shadow-lg shadow-indigo-200">
+              <iconify-icon icon="lucide:user-plus" width="16"></iconify-icon> Add New Client
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="clientGrid">
+          <!-- JS Injected -->
+        </div>
+      </div>
+
+      <!-- CLIENT MODAL -->
+      <div id="clientModal"
+        class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-slide-up">
+          <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+            <h3 id="cModalTitle" class="font-semibold text-slate-900">Add New Client</h3>
+            <button onclick="closeClientModal()" class="text-slate-400 hover:text-slate-600 transition-colors">
+              <iconify-icon icon="lucide:x" width="20"></iconify-icon>
+            </button>
+          </div>
+          <div class="p-6 space-y-4 text-left">
+            <input type="hidden" id="editClientId">
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Full Name</label>
+              <input type="text" id="c_name" placeholder="e.g. Ahmed Traders"
+                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:border-indigo-500 outline-none transition-all">
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Phone Number</label>
+              <input type="text" id="c_phone" placeholder="e.g. 0300-1234567"
+                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:border-indigo-500 outline-none transition-all">
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Address / Location</label>
+              <textarea id="c_address" placeholder="e.g. Main Market, Lahore" rows="2"
+                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:border-indigo-500 outline-none transition-all resize-none"></textarea>
+            </div>
+          </div>
+          <div class="p-6 bg-slate-50 border-t border-slate-200 flex gap-3">
+            <button onclick="closeClientModal()"
+              class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-sm font-medium hover:bg-slate-50 transition-all">Cancel</button>
+            <button onclick="submitClient()"
+              class="flex-[2] px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200">Save
+              Client</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVENTORY VIEW -->
+      <div id="view-inventory" class="hidden flex flex-col w-full h-full p-6 overflow-y-auto animate-fade-in text-left">
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <h2 class="text-xl font-semibold text-slate-900 tracking-tight">Inventory Tracking</h2>
+            <p class="text-sm text-slate-500 mt-1">Product list and prices.</p>
+          </div>
+          <button onclick="openProductModal()"
+            class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition-colors flex items-center gap-2 shadow-lg shadow-indigo-200">
+            <iconify-icon icon="lucide:plus" width="16"></iconify-icon> Add New Product
+          </button>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-sm text-left min-w-[700px]">
+            <thead class="text-xs text-slate-500 uppercase bg-slate-50/50 border-b border-slate-100">
+              <tr>
+                <th class="px-6 py-4 font-medium">Image</th>
+                <th class="px-6 py-4 font-medium">Product Name</th>
+                <th class="px-6 py-4 font-medium">Urdu Name</th>
+                <th class="px-6 py-4 font-medium">Unit Price</th>
+                <th class="px-6 py-4 font-medium">Category</th>
+                <th class="px-6 py-4 font-medium text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTable" class="divide-y divide-slate-100">
+              <!-- JS Injected -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ORDERS VIEW -->
+      <div id="view-orders" class="hidden flex flex-col w-full h-full p-6 overflow-y-auto animate-fade-in text-left">
+        <div class="flex justify-between items-end mb-6">
+          <div>
+            <h2 class="text-xl font-semibold text-slate-900 tracking-tight">Customer Orders</h2>
+            <p class="text-sm text-slate-500 mt-1">Incoming orders from customers. Approve or reject.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="openWhatsAppSettings()"
+              class="px-3 py-2 border border-slate-200 text-slate-600 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors flex items-center gap-2">
+              <iconify-icon icon="lucide:settings" width="16"></iconify-icon> WhatsApp Settings
+            </button>
+            <button onclick="fetchOrders()"
+              class="px-3 py-2 border border-slate-200 text-slate-600 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors flex items-center gap-2">
+              <iconify-icon icon="lucide:refresh-cw" width="16"></iconify-icon> Refresh
+            </button>
+          </div>
+        </div>
+
+        <!-- Order Status Filters -->
+        <div class="flex gap-2 mb-6">
+          <button onclick="filterOrders('all')" id="filter-all"
+            class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-xs font-bold transition-all">All</button>
+          <button onclick="filterOrders('new')" id="filter-new"
+            class="px-4 py-2 bg-white border border-slate-200 text-slate-600 rounded-lg text-xs font-bold hover:bg-slate-50 transition-all">🆕
+            New</button>
+          <button onclick="filterOrders('approved')" id="filter-approved"
+            class="px-4 py-2 bg-white border border-slate-200 text-slate-600 rounded-lg text-xs font-bold hover:bg-slate-50 transition-all">✅
+            Approved</button>
+          <button onclick="filterOrders('pending')" id="filter-pending"
+            class="px-4 py-2 bg-white border border-slate-200 text-slate-600 rounded-lg text-xs font-bold hover:bg-slate-50 transition-all">⏳
+            Pending</button>
+          <button onclick="filterOrders('rejected')" id="filter-rejected"
+            class="px-4 py-2 bg-white border border-slate-200 text-slate-600 rounded-lg text-xs font-bold hover:bg-slate-50 transition-all">❌
+            Rejected</button>
+        </div>
+
+        <div class="space-y-4" id="ordersContainer">
+          <!-- JS Injected -->
+        </div>
+      </div>
+
+      <!-- WHATSAPP SETTINGS MODAL -->
+      <div id="whatsappSettingsModal"
+        class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-slide-up">
+          <div
+            class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-gradient-to-r from-emerald-50 to-white">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center">
+                <iconify-icon icon="logos:whatsapp-icon" width="24"></iconify-icon>
+              </div>
+              <h3 class="font-semibold text-slate-900">WhatsApp Notification</h3>
+            </div>
+            <button onclick="closeWhatsAppSettings()" class="text-slate-400 hover:text-slate-600 transition-colors">
+              <iconify-icon icon="lucide:x" width="20"></iconify-icon>
+            </button>
+          </div>
+          <div class="p-6 space-y-4 text-left">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm text-emerald-800">
+              <p class="font-bold mb-2">📱 Free WhatsApp Setup (CallMeBot)</p>
+              <ol class="list-decimal ml-4 space-y-1 text-xs">
+                <li>Save <strong>+34 644 52 74 88</strong> in your phone contacts</li>
+                <li>Send this WhatsApp message to that number: <code
+                    class="bg-white px-1 rounded">I allow callmebot to send me messages</code></li>
+                <li>You'll receive an <strong>API Key</strong> — enter it below</li>
+              </ol>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Your Phone Number (with
+                country
+                code)</label>
+              <input type="text" id="wa_phone" placeholder="e.g. 923001234567" value=""
+                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:border-emerald-500 outline-none transition-all">
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">CallMeBot API Key</label>
+              <input type="text" id="wa_apikey" placeholder="e.g. 1234567" value=""
+                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:border-emerald-500 outline-none transition-all">
+            </div>
+            <button onclick="testWhatsApp()"
+              class="w-full text-xs text-emerald-600 border border-emerald-200 bg-emerald-50 rounded-lg py-2 hover:bg-emerald-100 transition-all font-medium">
+              🧪 Send Test Message
+            </button>
+          </div>
+          <div class="p-6 bg-slate-50 border-t border-slate-200 flex gap-3">
+            <button onclick="closeWhatsAppSettings()"
+              class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-sm font-medium hover:bg-slate-50 transition-all">Cancel</button>
+            <button onclick="saveWhatsAppSettings()"
+              class="flex-[2] px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-200">Save
+              Settings</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDER DETAIL MODAL -->
+      <div id="orderDetailModal"
+        class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md animate-fade-in">
+        <div
+          class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden animate-slide-up flex flex-col max-h-[90vh]">
+          <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+            <div>
+              <h3 id="orderDetailTitle" class="font-semibold text-slate-900 leading-none">Order Details</h3>
+              <p id="orderDetailSubtitle" class="text-xs text-slate-500 font-mono mt-2">Loading...</p>
+            </div>
+            <button onclick="closeOrderDetailModal()" class="text-slate-400 hover:text-slate-600 transition-colors">
+              <iconify-icon icon="lucide:x" width="20"></iconify-icon>
+            </button>
+          </div>
+          <div class="p-6 overflow-y-auto flex-1 space-y-6 text-left">
+            <!-- Customer Info -->
+            <div class="grid grid-cols-2 gap-6 bg-indigo-50/50 p-4 rounded-xl border border-indigo-100">
+              <div>
+                <label class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">Customer</label>
+                <p id="ord_customer_name" class="font-semibold text-slate-900">---</p>
+                <p id="ord_customer_phone" class="text-xs text-slate-500">---</p>
+              </div>
+              <div class="text-right">
+                <label class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">Ordered On</label>
+                <p id="ord_date" class="font-semibold text-slate-900">---</p>
+                <p id="ord_status" class="text-xs font-medium">---</p>
+              </div>
+            </div>
+
+            <!-- Original Message -->
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2 block">Original
+                Message</label>
+              <p id="ord_message" class="text-sm text-slate-700 whitespace-pre-wrap font-urdu">---</p>
+              <p id="ord_language" class="text-[10px] text-slate-400 mt-2">---</p>
+            </div>
+
+            <!-- Parsed Items -->
+            <div class="border border-slate-100 rounded-xl overflow-hidden">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-[10px] uppercase font-bold text-slate-400">
+                  <tr>
+                    <th class="px-4 py-3">Product</th>
+                    <th class="px-4 py-3 text-center">Qty</th>
+                    <th class="px-4 py-3 text-right">Price</th>
+                    <th class="px-4 py-3 text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="ord_items_body" class="divide-y divide-slate-50">
+                  <!-- JS Injected -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Total & Status -->
+            <div
+              class="flex flex-col md:flex-row justify-between items-end md:items-center gap-4 pt-6 border-t border-slate-100">
+              <div class="w-full md:w-64 space-y-1.5" id="ord_status_selector_wrapper">
+                <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 ml-1">Payment Status for
+                  Invoice</label>
+                <select id="ord_payment_status"
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:border-indigo-500 outline-none transition-all">
+                  <option value="paid">✅ Paid (Full)</option>
+                  <option value="pending">⏳ Pending</option>
+                  <option value="credit">💳 On Credit</option>
+                  <option value="partial">🌓 Partial Pay</option>
+                </select>
+              </div>
+              <div class="flex flex-col items-end space-y-1 pr-4">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Grand Total</span>
+                <span id="ord_total" class="text-2xl font-bold text-indigo-600 font-mono">Rs 0</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-3" id="orderDetailActions">
+            <!-- JS Injected -->
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT MODAL -->
+      <div id="productModal"
+        class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-slide-up">
+          <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+            <h3 id="modalTitle" class="font-semibold text-slate-900">Add New Product</h3>
+            <button onclick="closeProductModal()" class="text-slate-400 hover:text-slate-600 transition-colors">
+              <iconify-icon icon="lucide:x" width="20"></iconify-icon>
+            </button>
+          </div>
+          <div class="p-6 space-y-4 text-left">
+            <input type="hidden" id="editProductId">
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">English Name</label>
+              <input type="text" id="p_name_en" placeholder="e.g. Weather Shield"
+                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:border-indigo-500 outline-none transition-all">
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Urdu Name</label>
+              <input type="text" id="p_name_ur" placeholder="e.g. ویدر شیلڈ"
+                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:border-indigo-500 outline-none transition-all font-urdu text-right">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="space-y-1">
+                <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Price (Rs)</label>
+                <input type="number" id="p_price" placeholder="4500"
+                  class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:border-indigo-500 outline-none transition-all">
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Unit Type</label>
+                <input type="text" id="p_type" placeholder="Gallon"
+                  class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:border-indigo-500 outline-none transition-all">
+              </div>
+            </div>
+          </div>
+          <div class="p-6 bg-slate-50 border-t border-slate-200 flex gap-3">
+            <button onclick="closeProductModal()"
+              class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-sm font-medium hover:bg-slate-50 transition-all">Cancel</button>
+            <button onclick="submitProduct()"
+              class="flex-[2] px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200">Save
+              Product</button>
+          </div>
+        </div>
+      </div>
+      <!-- INVOICE DETAIL MODAL -->
+      <div id="invoiceDetailModal"
+        class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md animate-fade-in">
+        <div
+          class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden animate-slide-up flex flex-col max-h-[90vh]">
+          <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+            <div>
+              <h3 id="detailTitle" class="font-semibold text-slate-900 leading-none">Invoice Details</h3>
+              <p id="detailSubtitle" class="text-xs text-slate-500 font-mono mt-2">Loading...</p>
+            </div>
+            <button onclick="closeInvoiceModal()" class="text-slate-400 hover:text-slate-600 transition-colors">
+              <iconify-icon icon="lucide:x" width="20"></iconify-icon>
+            </button>
+          </div>
+          <div class="p-6 overflow-y-auto flex-1 space-y-6 text-left">
+            <!-- Customer & Info -->
+            <div class="grid grid-cols-2 gap-6 bg-indigo-50/50 p-4 rounded-xl border border-indigo-100">
+              <div>
+                <label class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">Bill To</label>
+                <p id="det_client_name" class="font-semibold text-slate-900">---</p>
+                <p id="det_client_phone" class="text-xs text-slate-500">---</p>
+              </div>
+              <div class="text-right">
+                <label class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">Date Issued</label>
+                <p id="det_date" class="font-semibold text-slate-900">---</p>
+                <p id="det_status" class="text-xs text-emerald-600 font-medium">Payment Received</p>
+              </div>
+            </div>
+
+            <!-- Items Table -->
+            <div class="border border-slate-100 rounded-xl overflow-hidden">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-[10px] uppercase font-bold text-slate-400">
+                  <tr>
+                    <th class="px-4 py-3">Description</th>
+                    <th class="px-4 py-3 text-center">Qty</th>
+                    <th class="px-4 py-3 text-right">Price</th>
+                    <th class="px-4 py-3 text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="det_items_body" class="divide-y divide-slate-50">
+                  <!-- JS Injected -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Summary -->
+            <div class="flex flex-col items-end space-y-2 pr-4">
+              <div class="flex justify-between w-48 text-xs text-slate-500">
+                <span>Subtotal</span>
+                <span id="det_subtotal">Rs 0</span>
+              </div>
+              <!-- GST Removed from Modal -->
+              <div id="det_tax_row" class="hidden flex justify-between w-48 text-xs text-slate-500">
+                <span>GST</span>
+                <span id="det_tax">Rs 0</span>
+              </div>
+              <div class="flex justify-between w-48 pt-2 border-t border-slate-100 text-sm font-bold text-indigo-600">
+                <span>Grand Total</span>
+                <span id="det_total">Rs 0</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-end">
+            <button onclick="window.print()"
+              class="px-4 py-2 bg-slate-900 text-white rounded-lg text-sm font-medium hover:bg-slate-800 transition-all flex items-center gap-2">
+              <iconify-icon icon="lucide:printer" width="16"></iconify-icon> Print Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- CLIENT HISTORY MODAL -->
+        <div id="clientHistoryModal"
+          class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md animate-fade-in">
+          <div
+            class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden animate-slide-up flex flex-col max-h-[90vh]">
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+              <div class="flex items-center gap-3">
+                <div id="hist_avatar"
+                  class="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold uppercase">
+                  A</div>
+                <div>
+                  <h3 id="hist_client_name" class="font-semibold text-slate-900">Name</h3>
+                  <p id="hist_client_phone" class="text-xs text-slate-500 font-mono">Phone</p>
+                </div>
+              </div>
+              <button onclick="closeClientHistoryModal()" class="text-slate-400 hover:text-slate-600 transition-colors">
+                <iconify-icon icon="lucide:x" width="20"></iconify-icon>
+              </button>
+            </div>
+            <div class="p-6 overflow-y-auto flex-1 space-y-6 text-left">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-indigo-600 rounded-2xl p-5 text-white shadow-lg shadow-indigo-200">
+                  <p class="text-indigo-100 text-[10px] font-bold uppercase tracking-wider mb-1">Lifetime Spent</p>
+                  <h2 id="hist_total_spent" class="text-2xl font-bold tracking-tight">Rs 0</h2>
+                </div>
+                <div class="bg-white border border-rose-100 rounded-2xl p-5 shadow-sm">
+                  <p class="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">Total Balance (Owed)</p>
+                  <h2 id="hist_total_owed" class="text-2xl font-bold tracking-tight text-rose-600">Rs 0</h2>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-slate-900 mb-4">Purchase History</h4>
+                <div class="border border-slate-100 rounded-xl overflow-hidden">
+                  <table class="w-full text-sm text-left">
+                    <thead class="bg-slate-50 text-[10px] uppercase font-bold text-slate-400">
+                      <tr>
+                        <th class="px-4 py-3">Bill Details</th>
+                        <th class="px-4 py-3">Purchased Items</th>
+                        <th class="px-4 py-3 text-right">Invoice Total</th>
+                        <th class="px-4 py-3 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="hist_table_body" class="divide-y divide-slate-50"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container"
+    class="fixed bottom-24 md:bottom-10 left-1/2 -translate-x-1/2 z-[300] flex flex-col gap-2 pointer-events-none">
+  </div>
+
+  <!-- Toast styles already in <head> -->
+
+  <script>
+    window.showToast = function (message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-800 text-white',
+        warning: 'bg-amber-500 text-white'
+      };
+      const icons = {
+        success: 'lucide:check-circle',
+        error: 'lucide:alert-circle',
+        info: 'lucide:info',
+        warning: 'lucide:alert-triangle'
+      };
+
+      toast.className = `px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium ${colors[type] || colors.info} toast-animate-in pointer-events-auto`;
+      toast.innerHTML = `
+        <iconify-icon icon="${icons[type] || icons.info}" width="18"></iconify-icon>
+        <span>${message}</span>
+      `;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.replace('toast-animate-in', 'toast-animate-out');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    };
+  </script>
+
+  <script>
+    const API_BASE = '/api';
+    let products = [];
+    let clients = [];
+    let invoices = [];
+    let cart = {}; // id: quantity
+    let currentLang = 'en';
+    window.currentLang = 'en';
+    let isRegisterMode = false;
+
+    // --- Auth Logic ---
+    function toggleAuthMode() {
+      isRegisterMode = !isRegisterMode;
+      const title = document.getElementById('auth-title');
+      const subtitle = document.getElementById('auth-subtitle');
+      const btnText = document.getElementById('auth-btn-text');
+      const toggle1 = document.getElementById('toggle-text-1');
+      const toggle2 = document.getElementById('toggle-text-2');
+      const hint = document.getElementById('auth-footer-hint');
+
+      const extra1 = document.getElementById('register-fields-extra');
+      const extra2 = document.getElementById('register-fields-more');
+
+      if (isRegisterMode) {
+        title.innerText = 'Create Account';
+        subtitle.innerText = 'Register to start using Paint Factory Professional System';
+        btnText.innerText = 'Sign Up';
+        toggle1.innerText = 'Already have an account?';
+        toggle2.innerText = 'Sign In';
+        hint.style.visibility = 'hidden';
+        extra1.style.display = 'block';
+        extra2.style.display = 'block';
+      } else {
+        title.innerText = 'Welcome Back';
+        subtitle.innerText = 'Sign in to manage Paint Factory Professional System';
+        btnText.innerText = 'Sign In';
+        toggle1.innerText = 'New to system?';
+        toggle2.innerText = 'Create an account';
+        hint.style.visibility = 'visible';
+        extra1.style.display = 'none';
+        extra2.style.display = 'none';
+      }
+      document.getElementById('login-error').classList.add('hidden');
+    }
+
+    // Expose as global to ensure inline onclick works even if script is evaluated in a module-ish context
+    window.togglePasswordVisibility = function () {
+      const passInput = document.getElementById('login-password');
+      const eyeIcon = document.getElementById('pass-eye');
+      if (!passInput || !eyeIcon) return;
+      if (passInput.type === 'password') {
+        passInput.type = 'text';
+        eyeIcon.setAttribute('icon', 'lucide:eye-off');
+      } else {
+        passInput.type = 'password';
+        eyeIcon.setAttribute('icon', 'lucide:eye');
+      }
+    };
+
+    function checkAuth() {
+      // If Firebase is initialized, use it.
+      if (typeof firebase !== 'undefined' && firebase.apps.length > 0) {
+        auth.onAuthStateChanged(async (user) => {
+          if (user) {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-content').classList.remove('hidden');
+
+            // Fetch profile from Firestore
+            try {
+              const userDoc = await db.collection('users').doc(user.uid).get();
+              const userData = userDoc.exists ? userDoc.data() : { username: user.email.split('@')[0], role: 'User' };
+
+              document.getElementById('user-display-name').innerText = userData.full_name || userData.username;
+              document.getElementById('user-initials').innerText = (userData.full_name || userData.username).slice(0, 2).toUpperCase();
+              document.getElementById('user-role').innerText = userData.role || 'User';
+
+              fetchData();
+            } catch (e) {
+              console.error("Error fetching user profile:", e);
+              fetchData();
+            }
+          } else {
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('app-content').classList.add('hidden');
+          }
+        });
+      } else {
+        // Fallback or warning if Firebase not configured
+        const token = localStorage.getItem('pf_token');
+        if (token) {
+          document.getElementById('login-screen').classList.add('hidden');
+          document.getElementById('app-content').classList.remove('hidden');
+          fetchData();
+        } else {
+          document.getElementById('login-screen').classList.remove('hidden');
+          document.getElementById('app-content').classList.add('hidden');
+        }
+      }
+    }
+
+    // Expose as global so inline onclick handlers can access it
+    window.handleAuthSubmit = async function () {
+      const usernameEl = document.getElementById('login-username');
+      const passwordEl = document.getElementById('login-password');
+      const username = usernameEl ? usernameEl.value : '';
+      const password = passwordEl ? passwordEl.value : '';
+      const btn = document.getElementById('auth-submit-btn');
+      const errorDiv = document.getElementById('login-error');
+
+      if (!username || !password) {
+        window.showLoginError && window.showLoginError("Please enter both username and password");
+        return;
+      }
+
+      // Check if Firebase is initialized
+      if (typeof firebase === 'undefined' || (firebase.apps && firebase.apps.length === 0)) {
+        window.showLoginError && window.showLoginError("Firebase not configured. Please paste your config in the code first.");
+        return;
+      }
+
+      const originalBtnText = isRegisterMode ? 'Sign Up' : 'Sign In';
+      if (btn) {
+        btn.innerHTML = `<iconify-icon icon="lucide:loader-2" class="animate-spin" width="16"></iconify-icon> Processing...`;
+        btn.disabled = true;
+      }
+      errorDiv && errorDiv.classList.add('hidden');
+
+      try {
+        const email = username.includes('@') ? username : `${username}@factory.com`;
+
+        if (isRegisterMode) {
+          const fullName = document.getElementById('reg-fullname')?.value || '';
+          const dob = document.getElementById('reg-dob')?.value || '';
+          const phone = document.getElementById('reg-phone')?.value || '';
+          const address = document.getElementById('reg-address')?.value || '';
+
+          if (!fullName) {
+            throw new Error("Full Name is required");
+          }
+
+          const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+          const user = userCredential.user;
+
+          // Save profile to Firestore
+          await db.collection('users').doc(user.uid).set({
+            username,
+            full_name: fullName,
+            dob,
+            phone,
+            address,
+            role: 'User',
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        } else {
+          await auth.signInWithEmailAndPassword(email, password);
+        }
+      } catch (err) {
+        showLoginError(err.message);
+      } finally {
+        btn.innerHTML = `<span>${originalBtnText}</span> <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>`;
+        btn.disabled = false;
+      }
+    }
+
+    // Expose as global
+    window.showLoginError = function (msg) {
+      const errorDiv = document.getElementById('login-error');
+      const errorMsg = document.getElementById('error-message');
+      if (errorMsg) errorMsg.innerText = msg;
+      if (errorDiv) {
+        errorDiv.classList.remove('hidden');
+
+        // Shake animation
+        const card = errorDiv.parentElement;
+        if (card) {
+          card.classList.add('animate-bounce');
+          setTimeout(() => card.classList.remove('animate-bounce'), 500);
+        }
+      }
+    };
+
+    function handleLogout() {
+      if (typeof firebase !== 'undefined' && firebase.apps.length > 0) {
+        auth.signOut().then(() => {
+          location.reload();
+        });
+      } else {
+        localStorage.removeItem('pf_token');
+        localStorage.removeItem('pf_user');
+        location.reload();
+      }
+    }
+
+    function stringToColor(str) {
+      if (!str) return '#6b7280';
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      const h = Math.abs(hash) % 360;
+      return `hsl(${h}, 70%, 45%)`;
+    }
+
+    // AI Scan Handler moved to ai-scan.js
+
+    // --- Core Functions ---
+    async function fetchData() {
+      // If Firebase is initialized, use Firestore. Otherwise, use local arrays.
+      if (typeof firebase !== 'undefined' && firebase.apps.length > 0) {
+        try {
+          const [pSnap, cSnap, iSnap] = await Promise.all([
+            db.collection('products').get(),
+            db.collection('clients').get(),
+            db.collection('invoices').orderBy('created_at', 'desc').get()
+          ]);
+
+          products = pSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          clients = cSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          invoices = iSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+          updateUI();
+        } catch (err) {
+          console.error("Firestore error:", err);
+        }
+      } else {
+        try {
+          const [pRes, cRes, iRes] = await Promise.all([
+            fetch(`${API_BASE}/products`).then(r => r.json()),
+            fetch(`${API_BASE}/clients`).then(r => r.json()),
+            fetch(`${API_BASE}/invoices`).then(r => r.json())
+          ]);
+          products = pRes;
+          clients = cRes;
+          invoices = iRes;
+          updateUI();
+        } catch (err) {
+          console.error("Fetch error:", err);
+        }
+      }
+    }
+
+    function updateUI() {
+      window.products = products; // Sync for AI scan
+      renderGrid();
+      renderStats();
+      renderClients();
+      renderInventory();
+      renderHistory();
+      renderClientSelect();
+      document.getElementById('billNo').innerText = `#PF-${Date.now().toString().slice(-6)}`;
+    }
+
+    function renderStats() {
+      const container = document.getElementById('statsContainer');
+      const today = new Date().toLocaleDateString();
+      const todayInvoices = invoices.filter(inv => new Date(inv.created_at).toLocaleDateString() === today);
+      const todayTotal = todayInvoices.reduce((sum, inv) => sum + inv.total_amount, 0);
+      const pendingCount = invoices.filter(inv => inv.status === 'pending').length;
+
+      container.innerHTML = `
+        <div class="reveal-up stagger-1 glass-pro rounded-2xl p-5 border border-slate-200/50 shadow-sm relative overflow-hidden group">
+          <div class="absolute -right-4 -top-4 w-24 h-24 bg-indigo-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-100">
+               <iconify-icon icon="lucide:banknote" width="18"></iconify-icon>
+            </div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Today's Sales</p>
+          </div>
+          <p class="text-2xl font-bold tracking-tight text-slate-900">Rs ${todayTotal.toLocaleString()}</p>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="text-[10px] bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full font-bold uppercase leading-relaxed">${todayInvoices.length} Bills Today</span>
+          </div>
+        </div>
+        
+        <div class="reveal-up stagger-2 glass-pro rounded-2xl p-5 border border-slate-200/50 shadow-sm relative overflow-hidden group">
+          <div class="absolute -right-4 -top-4 w-24 h-24 bg-amber-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-white shadow-lg shadow-amber-100">
+               <iconify-icon icon="lucide:clock" width="18"></iconify-icon>
+            </div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Pending Bills</p>
+          </div>
+          <p class="text-2xl font-bold tracking-tight text-slate-900">${pendingCount}</p>
+          <div class="mt-3 flex items-center gap-1">
+            <div class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></div>
+            <p class="text-[9px] text-slate-500 font-bold uppercase">Action Required</p>
+          </div>
+        </div>
+
+        <div class="reveal-up stagger-3 glass-pro rounded-2xl p-5 border border-slate-200/50 shadow-sm relative overflow-hidden group">
+          <div class="absolute -right-4 -top-4 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-lg shadow-emerald-100">
+               <iconify-icon icon="lucide:users" width="18"></iconify-icon>
+            </div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Total Clients</p>
+          </div>
+          <p class="text-2xl font-bold tracking-tight text-slate-900">${clients.length}</p>
+          <div class="mt-3 text-[9px] text-emerald-600 font-bold uppercase tracking-tighter">Day 1 to Present</div>
+        </div>
+      `;
+    }
+
+    // Language toggle
+    function setLanguage(lang) {
+      currentLang = lang;
+      window.currentLang = lang;
+      document.body.dir = lang === 'ur' ? 'rtl' : 'ltr';
+      document.body.className = document.body.className.replace(/font-(sans|urdu)/, '') + ` font-${lang === 'en' ? 'sans' : 'urdu'}`;
+      // Update button styles
+      document.getElementById('lang-en').className = lang === 'en' ? 'px-3 py-1 bg-white rounded-md shadow-sm text-xs font-medium text-slate-900' : 'px-3 py-1 text-slate-500 hover:text-slate-900 text-xs font-medium';
+      document.getElementById('lang-ur').className = lang === 'ur' ? 'px-3 py-1 bg-white rounded-md shadow-sm text-xs font-medium text-slate-900 font-urdu' : 'px-3 py-1 text-slate-500 hover:text-slate-900 text-xs font-medium font-urdu';
+      renderGrid();
+    }
+
+    // Tab Switching
+    function switchTab(tabId) {
+      ['dashboard', 'history', 'clients', 'inventory', 'orders'].forEach(view => {
+        const viewEl = document.getElementById(`view-${view}`);
+        const navEl = document.getElementById(`nav-${view}`);
+        if (viewEl) {
+          viewEl.classList.add('hidden');
+          viewEl.classList.remove('flex');
+        }
+        if (navEl) navEl.classList.remove('active-nav');
+      });
+
+      const activeView = document.getElementById(`view-${tabId}`);
+      const activeNav = document.getElementById(`nav-${tabId}`);
+
+      if (activeView) {
+        activeView.classList.remove('hidden');
+        activeView.classList.add('flex');
+      }
+      if (activeNav) activeNav.classList.add('active-nav');
+
+      if (tabId === 'orders') fetchOrders();
+      else fetchData();
+
+      // Close mobile nav
+      const mobileNav = document.getElementById('mobile-nav');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (mobileNav) mobileNav.classList.add('-translate-x-full');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    // --- Render UI ---
+    function renderGrid() {
+      const grid = document.getElementById('productGrid');
+      const search = document.getElementById('productSearch').value.toLowerCase();
+
+      const filtered = products.filter(p =>
+        p.name_en.toLowerCase().includes(search) ||
+        (p.name_ur && p.name_ur.includes(search))
+      );
+
+      grid.innerHTML = filtered.map((p, idx) => {
+        const color = stringToColor(p.name_en);
+        const delayClass = idx < 12 ? `stagger-${(idx % 4) + 1}` : '';
+        return `
+                <div onclick="addToCart('${p.id}')" class="reveal-up ${delayClass} group cursor-pointer bg-white rounded-2xl border border-slate-200/60 overflow-hidden hover:border-indigo-400 hover:shadow-2xl hover:-translate-y-1.5 transition-all flex flex-col h-full relative">
+                    <div class="h-32 md:h-40 relative flex items-center justify-center overflow-hidden bg-slate-50/50">
+                        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 1.5px 1.5px, ${color} 1.5px, transparent 0); background-size: 14px 14px;"></div>
+                        <iconify-icon icon="fluent:paint-bucket-24-filled" width="54" class="transition-transform duration-700 group-hover:scale-110 group-hover:rotate-6 z-10" style="color: ${color}"></iconify-icon>
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2 py-1 rounded-lg border border-slate-100 shadow-sm z-20">
+                           <p class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">In Stock</p>
+                        </div>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col bg-white">
+                        <div class="mb-3">
+                           <h3 class="font-bold text-slate-900 text-sm leading-tight line-clamp-1">${p.name_en}</h3>
+                           <p class="text-xs text-slate-400 font-urdu mt-0.5 line-clamp-1">${p.name_ur || '---'}</p>
+                        </div>
+                        <div class="mt-auto pt-3 border-t border-slate-50 flex items-center justify-between">
+                            <span class="text-sm font-black text-indigo-600 font-mono tracking-tight">Rs ${p.unit_price.toLocaleString()}</span>
+                            <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-sm">
+                               <iconify-icon icon="lucide:plus" width="16"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+      }).join('');
+    }
+
+    function renderClientSelect() {
+      const select = document.getElementById('clientSelect');
+      const val = select.value;
+      const walkInOption = '<option value="walkin" class="bg-indigo-50 font-bold">✨ One-time Buyer / Walk-in</option>';
+      select.innerHTML = '<option value="">Select Customer...</option>' +
+        walkInOption +
+        clients.map(c => `<option value="${c.id}" ${val == c.id ? 'selected' : ''}>${c.name}</option>`).join('');
+    }
+
+    window.toggleWalkInInput = function (val) {
+      const container = document.getElementById('walkInContainer');
+      if (val === 'walkin') container.classList.remove('hidden');
+      else container.classList.add('hidden');
+    }
+
+    function addToCart(id, qty = 1) {
+      cart[id] = (cart[id] || 0) + qty;
+      renderCart();
+    }
+    // Expose to window for AI scan integration
+    window.addToCart = addToCart;
+    window.products = products;
+
+    function updateQty(id, change) {
+      if ((cart[id] || 0) + change <= 0) delete cart[id];
+      else cart[id] = (cart[id] || 0) + change;
+      renderCart();
+    }
+
+    window.setQty = function (id, val) {
+      const num = parseInt(val, 10);
+      if (isNaN(num) || num <= 0) delete cart[id];
+      else cart[id] = num;
+      renderCart();
+    };
+
+    function renderCart() {
+      const cartList = document.getElementById('cartList');
+      const emptyCart = document.getElementById('emptyCart');
+      const badge = document.getElementById('cartCountBadge');
+      const ids = Object.keys(cart);
+      const totalItems = Object.values(cart).reduce((a, b) => a + b, 0);
+
+      if (badge) {
+        if (totalItems > 0) {
+          badge.innerText = totalItems;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      if (ids.length === 0) {
+        cartList.classList.add('hidden');
+        emptyCart.classList.remove('hidden');
+        updateTotals(0);
+        return;
+      }
+
+      cartList.classList.remove('hidden');
+      emptyCart.classList.add('hidden');
+      let subtotal = 0;
+
+      cartList.innerHTML = ids.map(id => {
+        const p = products.find(p => p.id == id);
+        const qty = cart[id];
+        subtotal += (p.unit_price * qty);
+        const color = stringToColor(p.name_en);
+
+        return `
+                    <div class="flex items-center gap-3 p-3 bg-white border border-slate-100 rounded-xl shadow-sm hover:border-indigo-200 transition-all">
+                        <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: ${color}15; color: ${color}">
+                            <iconify-icon icon="fluent:paint-bucket-24-filled" width="20"></iconify-icon>
+                        </div>
+                        <div class="flex-1 min-w-0 text-left">
+                            <div class="flex justify-between items-start">
+                                <h4 class="text-xs font-bold text-slate-800 truncate uppercase tracking-tight">${p.name_en}</h4>
+                                <span class="text-xs font-mono font-bold text-indigo-600 ml-2">Rs ${(p.unit_price * qty).toLocaleString()}</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-[10px] text-slate-400 font-mono italic">@ Rs ${p.unit_price}</span>
+                                <div class="flex items-center bg-slate-50 rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+                                    <button onclick="updateQty('${id}', -1)" class="w-8 h-8 flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-white transition-all"><iconify-icon icon="lucide:minus" width="12"></iconify-icon></button>
+                                    <input type="number" value="${qty}" onchange="setQty('${id}', this.value)" class="w-12 text-center text-xs font-bold text-slate-700 bg-transparent border-x border-slate-200 focus:outline-none focus:bg-white py-1" min="1">
+                                    <button onclick="updateQty('${id}', 1)" class="w-8 h-8 flex items-center justify-center text-slate-400 hover:text-indigo-600 hover:bg-white transition-all"><iconify-icon icon="lucide:plus" width="12"></iconify-icon></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+      }).join('');
+      updateTotals(); // Call without argument
+    }
+
+    function updateTotals() {
+      let subtotal = 0;
+      for (const id in cart) {
+        const item = products.find(p => p.id == id);
+        if (item) subtotal += item.unit_price * cart[id];
+      }
+
+
+      // GST Removed - Complete Cleanup
+      const total = subtotal;
+
+      const subDisplay = document.getElementById('subtotalDisplay');
+      // const taxDisplay = document.getElementById('taxDisplay'); // Element removed from HTML
+      const totalDisplay = document.getElementById('totalDisplay');
+
+      if (subDisplay) subDisplay.innerText = `Rs ${subtotal.toLocaleString()}`;
+      if (totalDisplay) totalDisplay.innerText = `Rs ${total.toLocaleString()}`;
+
+      // Update cart count badge
+      const totalItems = Object.values(cart).reduce((a, b) => a + b, 0);
+      const badge = document.getElementById('cartCountBadge');
+      const badgeMobile = document.getElementById('cartCountBadgeMobile');
+
+      if (badge) {
+        badge.innerText = totalItems;
+        badge.classList.toggle('hidden', totalItems === 0);
+      }
+      if (badgeMobile) {
+        badgeMobile.innerText = totalItems;
+        badgeMobile.classList.toggle('hidden', totalItems === 0);
+      }
+    }
+
+    async function saveInvoice() {
+      const select = document.getElementById('clientSelect');
+      const clientId = select.value;
+      const walkInName = document.getElementById('walkInName').value.trim();
+
+      if (!clientId) return alert("Please select a client or choose 'One-time Buyer'");
+      if (clientId === 'walkin' && !walkInName) return alert("Please enter the One-time Buyer's name");
+      if (Object.keys(cart).length === 0) return alert("Cart is empty");
+
+      const btn = document.getElementById('checkoutBtn');
+      const original = btn.innerHTML;
+      btn.innerHTML = `<iconify-icon icon="lucide:loader-2" width="16" class="animate-spin"></iconify-icon> Processing`;
+      btn.disabled = true;
+
+      const subtotal = Object.entries(cart).reduce((sum, [id, qty]) => {
+        const p = products.find(p => p.id == id);
+        return sum + (p.unit_price * qty);
+      }, 0);
+      // const tax = Math.round(subtotal * 0.17); // GST Removed
+      const total = subtotal; // GST Removed
+
+      const invoiceData = {
+        client_id: clientId === 'walkin' ? null : clientId,
+        walkin_name: clientId === 'walkin' ? walkInName : null,
+        status: document.getElementById('billStatus').value,
+        total_amount: total,
+        created_at: new Date().toISOString(),
+        items: Object.entries(cart).map(([id, qty]) => {
+          const p = products.find(p => p.id == id);
+          return {
+            product_id: id,
+            product_name: p.name_en,
+            quantity: qty,
+            price: p.unit_price,
+            total: p.unit_price * qty
+          };
+        })
+      };
+
+      try {
+        if (typeof firebase !== 'undefined' && firebase.apps.length > 0) {
+          await db.collection('invoices').add(invoiceData);
+        } else {
+          await fetch(`${API_BASE}/invoices`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(invoiceData)
+          });
+        }
+
+        window.showToast("Invoice saved successfully!", "success");
+
+        setTimeout(() => {
+          cart = {};
+          renderCart();
+          switchTab('history');
+          btn.innerHTML = original;
+          btn.className = btn.className.replace('bg-emerald-600', 'bg-slate-900');
+          btn.disabled = false;
+        }, 1500);
+      } catch (err) {
+        window.showToast("Failed to save: " + err.message, "error");
+        btn.innerHTML = original;
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteInvoice(id) {
+      if (!confirm("Are you sure you want to delete this invoice? This action cannot be undone.")) return;
+      try {
+        if (typeof firebase !== 'undefined' && firebase.apps.length > 0) {
+          await db.collection('invoices').doc(id).delete();
+        } else {
+          await fetch(`${API_BASE}/invoices/${id}`, { method: 'DELETE' });
+        }
+        await fetchData();
+      } catch (err) {
+        alert("Failed to delete invoice: " + err.message);
+      }
+    }
+
+    function renderHistory() {
+      const tbody = document.getElementById('historyTable');
+      const search = (document.getElementById('historySearch')?.value || '').toLowerCase();
+
+      const filtered = invoices.filter(inv => {
+        const client = clients.find(c => c.id == inv.client_id);
+        const name = (inv.walkin_name || (client ? client.name : 'Unknown Client')).toLowerCase();
+        return name.includes(search);
+      });
+
+      tbody.innerHTML = filtered.map(inv => {
+        const dateObj = new Date(inv.created_at);
+        const invNo = `INV-${dateObj.getFullYear()}-${String(inv.id).slice(-4).toUpperCase()}`;
+
+        const statusMap = {
+          'paid': { text: 'Paid', class: 'bg-emerald-50 text-emerald-600 border-emerald-100' },
+          'pending': { text: 'Pending', class: 'bg-amber-50 text-amber-600 border-amber-100' },
+          'credit': { text: 'On Credit', class: 'bg-rose-50 text-rose-600 border-rose-100' },
+          'partial': { text: 'Partial Pay', class: 'bg-blue-50 text-blue-600 border-blue-100' }
+        };
+        const st = statusMap[inv.status] || { text: inv.status, class: 'bg-slate-50 text-slate-600' };
+
+        // Find client name if not in invoice doc
+        const client = clients.find(c => c.id == inv.client_id);
+        const clientName = inv.walkin_name || (client ? client.name : 'Unknown Client');
+
+        return `
+                <tr class="hover:bg-indigo-50/30 transition-colors cursor-pointer group" onclick="openInvoiceModal('${inv.id}')">
+                    <td class="px-6 py-4 font-bold text-indigo-600 whitespace-nowrap">${invNo}</td>
+                    <td class="px-6 py-4 text-slate-700 font-medium">${clientName}</td>
+                    <td class="px-6 py-4 text-slate-500">${dateObj.toLocaleDateString()}</td>
+                    <td class="px-6 py-4">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${st.class}">${st.text}</span>
+                    </td>
+                    <td class="px-6 py-4 font-mono font-bold text-slate-900">Rs ${(inv.total_amount || 0).toLocaleString()}</td>
+                    <td class="px-6 py-4 text-right">
+                        <div class="flex items-center justify-end gap-2">
+                            <button onclick="event.stopPropagation(); openInvoiceModal('${inv.id}')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:bg-indigo-600 hover:text-white transition-all flex items-center justify-center" title="View Bill">
+                                <iconify-icon icon="lucide:eye" width="14"></iconify-icon>
+                            </button>
+                            <button onclick="event.stopPropagation(); deleteInvoice('${inv.id}')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:bg-rose-600 hover:text-white transition-all flex items-center justify-center" title="Delete Bill">
+                                <iconify-icon icon="lucide:trash-2" width="14"></iconify-icon>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+      }).join('');
+    }
+
+    async function openInvoiceModal(id) {
+      const modal = document.getElementById('invoiceDetailModal');
+      const itemsBody = document.getElementById('det_items_body');
+
+      document.getElementById('detailSubtitle').innerText = "Loading data...";
+      itemsBody.innerHTML = '<tr><td colspan="4" class="p-8 text-center text-slate-400">Loading items...</td></tr>';
+      modal.classList.remove('hidden');
+
+      try {
+        let data;
+        if (typeof firebase !== 'undefined' && firebase.apps.length > 0) {
+          const doc = await db.collection('invoices').doc(id).get();
+          data = { id: doc.id, ...doc.data() };
+        } else {
+          data = await fetch(`${API_BASE}/invoices/${id}`).then(r => r.json());
+        }
+
+        const dateObj = new Date(data.created_at);
+        const invNo = `INV-${dateObj.getFullYear()}-${String(data.id).slice(-4).toUpperCase()}`;
+
+        const client = clients.find(c => c.id == data.client_id);
+        const clientName = data.walkin_name || (client ? client.name : 'Unknown Client');
+
+        document.getElementById('det_client_name').innerText = clientName;
+        document.getElementById('det_client_phone').innerText = data.client_phone || (client ? client.phone : 'N/A');
+        document.getElementById('det_date').innerText = dateObj.toLocaleString();
+
+        const statusEl = document.getElementById('det_status');
+        const statusMap = {
+          'paid': { text: 'Paid', color: 'text-emerald-600' },
+          'pending': { text: 'Pending', color: 'text-amber-600' },
+          'credit': { text: 'On Credit', color: 'text-rose-600' },
+          'partial': { text: 'Partial Pay', color: 'text-blue-600' }
+        };
+        const st = statusMap[data.status] || { text: data.status, color: 'text-slate-600' };
+        statusEl.innerText = `Payment: ${st.text}`;
+        statusEl.className = `text-xs font-semibold cursor-pointer py-1 px-2 rounded-md bg-white border border-slate-100 shadow-sm hover:border-indigo-500 transition-all ${st.color}`;
+        statusEl.onclick = () => toggleInvoiceStatus(data.id, data.status);
+
+        itemsBody.innerHTML = data.items.map(item => `
+                <tr>
+                    <td class="px-4 py-3">
+                        <div class="font-medium text-slate-900">${item.product_name || item.name_en}</div>
+                    </td>
+                    <td class="px-4 py-3 text-center text-slate-600 font-medium">${item.quantity}</td>
+                    <td class="px-4 py-3 text-right text-slate-500 font-mono">Rs ${(item.price || item.snapshot_price || 0).toLocaleString()}</td>
+                    <td class="px-4 py-3 text-right text-slate-900 font-bold font-mono">Rs ${(item.total || item.line_total || 0).toLocaleString()}</td>
+                </tr>
+            `).join('');
+
+
+        const sub = data.total_amount || data.subtotal; // Handle both simplified and old data structures
+        // GST Completely Removed from View
+        const detSub = document.getElementById('det_subtotal');
+        const detTotal = document.getElementById('det_total');
+        const detTaxRow = document.getElementById('det_tax_row'); // Need to remove/hide the row itself if it exists
+
+        if (detSub) detSub.innerText = `Rs ${sub.toLocaleString()}`;
+        if (detTotal) detTotal.innerText = `Rs ${sub.toLocaleString()}`;
+
+        // Hide tax row if it exists in DOM
+        if (detTaxRow) detTaxRow.style.display = 'none';
+
+      } catch (err) {
+        console.error(err);
+        alert("Could not load invoice details");
+        closeInvoiceModal();
+      }
+    }
+
+    async function toggleInvoiceStatus(id, currentStatus) {
+      const statuses = ['paid', 'pending', 'credit', 'partial'];
+      const statusLabels = { 'paid': '✅ Paid', 'pending': '⏳ Pending', 'credit': '💳 Credit', 'partial': '🌓 Partial' };
+
+      const nextIdx = (statuses.indexOf(currentStatus) + 1) % statuses.length;
+      const nextStatus = statuses[nextIdx];
+
+      if (!confirm(`Switch payment status to: ${statusLabels[nextStatus]}?`)) return;
+
+      try {
+        if (typeof firebase !== 'undefined' && firebase.apps.length > 0) {
+          await db.collection('invoices').doc(id).update({ status: nextStatus });
+        } else {
+          await fetch(`${API_BASE}/invoices/${id}/status`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: nextStatus })
+          });
+        }
+        closeInvoiceModal();
+        fetchData();
+      } catch (err) { alert("Error updating status: " + err.message); }
+    }
+
+    function closeInvoiceModal() {
+      document.getElementById('invoiceDetailModal').classList.add('hidden');
+    }
+
+    function renderClients() {
+      const grid = document.getElementById('clientGrid');
+      grid.innerHTML = clients.map(client => `
+                <div class="bg-white p-5 rounded-xl border border-slate-200 hover:border-indigo-600 hover:shadow-md transition-all relative group flex flex-col h-full">
+                    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
+                        <button onclick="event.stopPropagation(); openClientModal('${client.id}')" class="p-2 text-slate-400 hover:text-indigo-600 bg-slate-50 rounded-lg shadow-sm">
+                            <iconify-icon icon="lucide:pencil" width="16"></iconify-icon>
+                        </button>
+                        <button onclick="event.stopPropagation(); deleteClient('${client.id}')" class="p-2 text-slate-400 hover:text-rose-600 bg-slate-50 rounded-lg shadow-sm border border-transparent hover:border-rose-100">
+                            <iconify-icon icon="lucide:trash-2" width="16"></iconify-icon>
+                        </button>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center font-bold text-indigo-700 mb-4 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        ${(client.name || 'C')[0].toUpperCase()}
+                    </div>
+                    <h3 class="font-semibold text-slate-900">${client.name}</h3>
+                    <p class="text-sm text-slate-500 mb-2 truncate">${client.phone || 'No phone'}</p>
+                    <p class="text-xs text-slate-400 line-clamp-1 mb-6 flex-1">${client.address || 'No address'}</p>
+                    <div class="pt-4 border-t border-slate-50 flex justify-between items-center mt-auto">
+                        <button onclick="openClientHistory('${client.id}')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 transition-colors uppercase tracking-wider bg-indigo-50 px-3 py-1.5 rounded-lg border border-indigo-100 hover:border-indigo-300">
+                            View Records <iconify-icon icon="lucide:arrow-up-right" width="12"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+    }
+
+    async function openClientHistory(id) {
+      const modal = document.getElementById('clientHistoryModal');
+      const c = clients.find(client => client.id == id);
+      if (!c) return;
+
+      // Header Info
+      document.getElementById('hist_client_name').innerText = c.name || 'Unknown Client';
+      document.getElementById('hist_client_phone').innerText = c.phone || 'No Phone';
+      document.getElementById('hist_avatar').innerText = (c.name || 'U')[0].toUpperCase();
+
+      const tbody = document.getElementById('hist_table_body');
+      tbody.innerHTML = '<tr><td colspan="4" class="p-8 text-center text-slate-400 animate-pulse">Loading history...</td></tr>';
+      document.getElementById('hist_total_spent').innerText = "Calculating...";
+
+      modal.classList.remove('hidden');
+
+      try {
+        const clientInvoices = invoices.filter(inv => inv.client_id == id);
+
+        // Calculate Totals
+        const lifetimeTotal = clientInvoices.reduce((sum, inv) => sum + (inv.total_amount || 0), 0);
+        const owedTotal = clientInvoices
+          .filter(inv => ['pending', 'credit', 'partial'].includes(inv.status))
+          .reduce((sum, inv) => sum + (inv.total_amount || 0), 0);
+
+        document.getElementById('hist_total_spent').innerText = `Rs ${lifetimeTotal.toLocaleString()}`;
+        document.getElementById('hist_total_owed').innerText = `Rs ${owedTotal.toLocaleString()}`;
+
+        if (clientInvoices.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" class="p-8 text-center text-slate-400">No purchases yet.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = clientInvoices.map(inv => {
+          const dateObj = new Date(inv.created_at);
+          const invNo = `INV-${dateObj.getFullYear()}-${String(inv.id).slice(-4).toUpperCase()}`;
+          const itemsHtml = (inv.items || []).map(item => `
+            <div class="flex justify-between items-center text-[10px] py-1 border-b border-slate-50 last:border-0">
+               <span class="text-slate-600">${item.product_name || item.name} (${item.quantity || item.qty})</span>
+               <span class="font-mono text-slate-400">Rs ${(item.total || 0).toLocaleString()}</span>
+            </div>
+          `).join('');
+
+          return `
+                    <tr class="hover:bg-indigo-50/50 transition-colors group cursor-pointer" onclick="openInvoiceModal('${inv.id}')">
+                        <td class="px-4 py-3 align-top">
+                           <div class="font-bold text-indigo-600 mb-1">${invNo}</div>
+                           <div class="text-[9px] text-slate-400 font-mono">${dateObj.toLocaleDateString()}</div>
+                        </td>
+                        <td class="px-4 py-3 align-top">
+                           <div class="space-y-0.5">
+                              ${itemsHtml || '<span class="text-slate-400 text-[10px]">No items</span>'}
+                           </div>
+                        </td>
+                        <td class="px-4 py-3 text-right font-bold text-slate-900 font-mono align-top">
+                           Rs ${(inv.total_amount || 0).toLocaleString()}
+                        </td>
+                        <td class="px-4 py-3 text-right align-top">
+                            <span class="text-xs text-slate-400 group-hover:text-indigo-600 group-hover:underline">Details &rarr;</span>
+                        </td>
+                    </tr>
+                `;
+        }).join('');
+
+      } catch (err) {
+        console.error(err);
+        alert("Error loading client history");
+      }
+    }
+
+    function closeClientHistoryModal() {
+      document.getElementById('clientHistoryModal').classList.add('hidden');
+    }
+
+    // Client Modal Ops
+    function openClientModal(id = null) {
+      const modal = document.getElementById('clientModal');
+      const title = document.getElementById('cModalTitle');
+      const idInput = document.getElementById('editClientId');
+
+      document.getElementById('c_name').value = '';
+      document.getElementById('c_phone').value = '';
+      document.getElementById('c_address').value = '';
+
+      if (id) {
+        const c = clients.find(client => client.id == id);
+        title.innerText = 'Edit Client Details';
+        idInput.value = id;
+        document.getElementById('c_name').value = c.name;
+        document.getElementById('c_phone').value = c.phone || '';
+        document.getElementById('c_address').value = c.address || '';
+      } else {
+        title.innerText = 'Add New Customer';
+        idInput.value = '';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeClientModal() {
+      document.getElementById('clientModal').classList.add('hidden');
+    }
+
+    async function submitClient() {
+      const id = document.getElementById('editClientId').value;
+      const payload = {
+        name: document.getElementById('c_name').value,
+        phone: document.getElementById('c_phone').value,
+        address: document.getElementById('c_address').value
+      };
+
+      if (!payload.name) return alert("Full Name is required");
+
+      const btn = document.querySelector("#clientModal button[onclick='submitClient()']");
+      btn.innerText = "Saving...";
+      btn.disabled = true;
+
+      try {
+        if (typeof firebase !== 'undefined' && firebase.apps.length > 0) {
+          if (id) {
+            await db.collection('clients').doc(id).update(payload);
+          } else {
+            await db.collection('clients').add(payload);
+          }
+        } else {
+          const url = id ? `${API_BASE}/clients/${id}` : `${API_BASE}/clients`;
+          const method = id ? 'PUT' : 'POST';
+          await fetch(url, {
+            method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        }
+        closeClientModal();
+        fetchData();
+      } catch (err) {
+        alert("Error saving client: " + err.message);
+      } finally {
+        btn.innerText = "Save Client";
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteClient(id) {
+      if (!confirm("Are you sure? This will delete the customer record.")) return;
+      try {
+        if (typeof firebase !== 'undefined' && firebase.apps.length > 0) {
+          await db.collection('clients').doc(id).delete();
+        } else {
+          await fetch(`${API_BASE}/clients/${id}`, { method: 'DELETE' });
+        }
+        fetchData();
+      } catch (err) { alert("Error deleting client"); }
+    }
+
+    function renderInventory() {
+      const table = document.getElementById('inventoryTable');
+      table.innerHTML = products.map(p => {
+        const color = stringToColor(p.name_en);
+        return `
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="px-6 py-4">
+                        <div class="w-10 h-10 rounded-lg flex items-center justify-center border border-slate-100 shadow-sm" style="background: ${color}15; color: ${color}">
+                            <iconify-icon icon="fluent:paint-bucket-24-filled" width="20"></iconify-icon>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 font-medium text-slate-900">${p.name_en}</td>
+                    <td class="px-6 py-4 text-slate-500 font-urdu">${p.name_ur || ''}</td>
+                    <td class="px-6 py-4 text-slate-600 font-mono">Rs ${p.unit_price.toLocaleString()}</td>
+                    <td class="px-6 py-4 text-slate-400 capitalize">${p.unit_type}</td>
+                    <td class="px-6 py-4 text-right">
+                        <div class="flex justify-end gap-2">
+                           <button onclick="openProductModal('${p.id}')" class="text-slate-400 hover:text-indigo-600 p-1 rounded-md transition-colors bg-slate-50 border border-slate-100">
+                               <iconify-icon icon="lucide:pencil" width="16"></iconify-icon>
+                           </button>
+                           <button onclick="deleteProduct('${p.id}')" class="text-slate-400 hover:text-rose-600 p-1 rounded-md transition-colors bg-slate-50 border border-slate-100">
+                               <iconify-icon icon="lucide:trash-2" width="16"></iconify-icon>
+                           </button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+      }).join('');
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm("Are you sure?")) return;
+      try {
+        if (typeof firebase !== 'undefined' && firebase.apps.length > 0) {
+          await db.collection('products').doc(id).delete();
+        } else {
+          await fetch(`${API_BASE}/products/${id}`, { method: 'DELETE' });
+        }
+        fetchData();
+      } catch (err) { alert("Error deleting product"); }
+    }
+
+    // Modal Operations
+    function openProductModal(id = null) {
+      const modal = document.getElementById('productModal');
+      const title = document.getElementById('modalTitle');
+      const idInput = document.getElementById('editProductId');
+
+      // Reset form
+      document.getElementById('p_name_en').value = '';
+      document.getElementById('p_name_ur').value = '';
+      document.getElementById('p_price').value = '';
+      document.getElementById('p_type').value = '';
+
+      if (id) {
+        const p = products.find(prod => prod.id == id);
+        title.innerText = 'Edit Product';
+        idInput.value = id;
+        document.getElementById('p_name_en').value = p.name_en;
+        document.getElementById('p_name_ur').value = p.name_ur || '';
+        document.getElementById('p_price').value = p.unit_price;
+        document.getElementById('p_type').value = p.unit_type;
+      } else {
+        title.innerText = 'Add New Product';
+        idInput.value = '';
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+    }
+
+    async function submitProduct() {
+      const id = document.getElementById('editProductId').value;
+      const payload = {
+        name_en: document.getElementById('p_name_en').value,
+        name_ur: document.getElementById('p_name_ur').value,
+        unit_price: parseFloat(document.getElementById('p_price').value),
+        unit_type: document.getElementById('p_type').value
+      };
+
+      if (!payload.name_en || !payload.unit_price) return alert("Please fill required fields");
+
+      const btn = document.querySelector("#productModal button[onclick='submitProduct()']");
+      btn.disabled = true;
+      btn.innerText = "Saving...";
+
+      try {
+        if (typeof firebase !== 'undefined' && firebase.apps.length > 0) {
+          if (id) {
+            await db.collection('products').doc(id).update(payload);
+          } else {
+            await db.collection('products').add(payload);
+          }
+        } else {
+          const url = id ? `${API_BASE}/products/${id}` : `${API_BASE}/products`;
+          const method = id ? 'PUT' : 'POST';
+          await fetch(url, {
+            method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        }
+        closeProductModal();
+        fetchData();
+      } catch (err) {
+        alert("Error saving product");
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Save Product";
+      }
+    }
+
+    function toggleCartSidebar() {
+      const sidebar = document.getElementById('cartSidebar');
+      const inner = document.getElementById('sidebarInner');
+      const icon = document.getElementById('cartToggleIcon');
+
+      // Mobile handling (uses transform)
+      if (window.innerWidth < 768) {
+        if (sidebar.classList.contains('translate-x-full')) {
+          sidebar.classList.remove('translate-x-full');
+        } else {
+          sidebar.classList.add('translate-x-full');
+        }
+        return;
+      }
+
+      // Desktop handling (uses width)
+      if (sidebar.classList.contains('md:w-[400px]')) {
+        // Collapse
+        sidebar.classList.remove('md:w-[400px]');
+        sidebar.classList.add('md:w-[0px]');
+        inner.classList.add('opacity-0');
+        icon.style.transform = 'rotate(180deg)';
+      } else {
+        // Expand
+        sidebar.classList.add('md:w-[400px]');
+        sidebar.classList.remove('md:w-[0px]');
+        inner.classList.remove('opacity-0');
+        icon.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    // ==============================
+    //  CUSTOMER ORDERS SYSTEM
+    // ==============================
+    let customerOrders = [];
+    let currentOrderFilter = 'all';
+
+    async function fetchOrders() {
+      try {
+        const snap = await db.collection('customer_orders').orderBy('created_at', 'desc').get();
+        customerOrders = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        renderOrders();
+        updateOrderBadge();
+      } catch (err) {
+        console.error('Error fetching orders:', err);
+      }
+    }
+
+    function updateOrderBadge() {
+      const badge = document.getElementById('ordersBadge');
+      const newCount = customerOrders.filter(o => o.status === 'new').length;
+      if (badge) {
+        badge.innerText = newCount;
+        badge.classList.toggle('hidden', newCount === 0);
+      }
+    }
+
+    function filterOrders(filter) {
+      currentOrderFilter = filter;
+      // Update filter button styles
+      ['all', 'new', 'approved', 'pending', 'rejected'].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (btn) {
+          if (f === filter) {
+            btn.className = 'px-4 py-2 bg-indigo-600 text-white rounded-lg text-xs font-bold transition-all';
+          } else {
+            btn.className = 'px-4 py-2 bg-white border border-slate-200 text-slate-600 rounded-lg text-xs font-bold hover:bg-slate-50 transition-all';
+          }
+        }
+      });
+      renderOrders();
+    }
+
+    function renderOrders() {
+      const container = document.getElementById('ordersContainer');
+      if (!container) return;
+
+      const filtered = currentOrderFilter === 'all'
+        ? customerOrders
+        : customerOrders.filter(o => o.status === currentOrderFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="flex flex-col items-center justify-center py-20 text-slate-400">
+            <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-4">
+              <iconify-icon icon="lucide:inbox" width="36" class="text-slate-300"></iconify-icon>
+            </div>
+            <p class="text-sm font-medium">No orders found</p>
+            <p class="text-xs mt-1">Share your order page link with customers</p>
+            <button onclick="copyOrderPageLink()" class="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-lg text-xs font-medium hover:bg-indigo-700 transition-all flex items-center gap-2">
+              <iconify-icon icon="lucide:copy" width="14"></iconify-icon> Copy Order Page Link
+            </button>
+          </div>`;
+        return;
+      }
+
+      const statusConfig = {
+        'new': { icon: '🆕', bg: 'bg-blue-50', border: 'border-blue-200', text: 'text-blue-700', label: 'New Order' },
+        'approved': { icon: '✅', bg: 'bg-emerald-50', border: 'border-emerald-200', text: 'text-emerald-700', label: 'Approved' },
+        'pending': { icon: '⏳', bg: 'bg-amber-50', border: 'border-amber-200', text: 'text-amber-700', label: 'Pending' },
+        'rejected': { icon: '❌', bg: 'bg-rose-50', border: 'border-rose-200', text: 'text-rose-700', label: 'Rejected' }
+      };
+
+      container.innerHTML = filtered.map(order => {
+        const st = statusConfig[order.status] || statusConfig['new'];
+        const dateObj = new Date(order.created_at);
+        const items = order.parsed_items || [];
+        const itemsSummary = items.slice(0, 3).map(i => `${i.product_name || i.name} ×${i.quantity}`).join(', ');
+        const moreItems = items.length > 3 ? ` +${items.length - 3} more` : '';
+
+        return `
+          <div class="${st.bg} border ${st.border} rounded-2xl p-5 hover:shadow-lg transition-all cursor-pointer group" onclick="openOrderDetail('${order.id}')">
+            <div class="flex items-start justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-2xl shadow-sm border border-slate-100">
+                  ${st.icon}
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900">${order.customer_name || 'Unknown'}</h3>
+                  <p class="text-xs text-slate-500 font-mono">${order.customer_phone || 'No phone'}</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${st.bg} ${st.text} border ${st.border}">${st.label}</span>
+                <p class="text-[10px] text-slate-400 mt-1">${dateObj.toLocaleString()}</p>
+              </div>
+            </div>
+            <div class="bg-white/60 rounded-xl p-3 border border-white/50 mb-3">
+              <p class="text-xs text-slate-500 font-medium mb-1">Message:</p>
+              <p class="text-sm text-slate-700 line-clamp-2 ${/[\u0600-\u06FF]/.test(order.raw_message) ? 'font-urdu text-right' : ''}">${order.raw_message || 'No message'}</p>
+            </div>
+            <div class="flex items-center justify-between">
+              <p class="text-xs text-slate-500">${itemsSummary}${moreItems}</p>
+              ${order.total_amount ? `<span class="font-bold text-indigo-600 font-mono">Rs ${order.total_amount.toLocaleString()}</span>` : ''}
+            </div>
+            ${order.status === 'new' ? `
+              <div class="flex gap-2 mt-4 pt-4 border-t border-white/50">
+                <button onclick="event.stopPropagation(); quickApproveOrder('${order.id}')" class="flex-1 px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition-all flex items-center justify-center gap-2">
+                  <iconify-icon icon="lucide:check" width="14"></iconify-icon> Approve
+                </button>
+                <button onclick="event.stopPropagation(); setPendingOrder('${order.id}')" class="flex-1 px-4 py-2 bg-amber-500 text-white rounded-xl text-xs font-bold hover:bg-amber-600 transition-all flex items-center justify-center gap-2">
+                  <iconify-icon icon="lucide:clock" width="14"></iconify-icon> Pending
+                </button>
+                <button onclick="event.stopPropagation(); rejectOrder('${order.id}')" class="px-4 py-2 bg-white text-rose-600 border border-rose-200 rounded-xl text-xs font-bold hover:bg-rose-50 transition-all flex items-center justify-center gap-2">
+                  <iconify-icon icon="lucide:x" width="14"></iconify-icon>
+                </button>
+              </div>
+            ` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    async function openOrderDetail(orderId) {
+      const modal = document.getElementById('orderDetailModal');
+      modal.classList.remove('hidden');
+
+      const order = customerOrders.find(o => o.id === orderId);
+      if (!order) return;
+
+      const dateObj = new Date(order.created_at);
+      document.getElementById('orderDetailTitle').innerText = `Order from ${order.customer_name || 'Unknown'}`;
+      document.getElementById('orderDetailSubtitle').innerText = `Received: ${dateObj.toLocaleString()}`;
+      document.getElementById('ord_customer_name').innerText = order.customer_name || '---';
+      document.getElementById('ord_customer_phone').innerText = order.customer_phone || '---';
+      document.getElementById('ord_date').innerText = dateObj.toLocaleString();
+
+      const statusLabels = { 'new': '🆕 New', 'approved': '✅ Approved', 'pending': '⏳ Pending', 'rejected': '❌ Rejected' };
+      document.getElementById('ord_status').innerText = statusLabels[order.status] || order.status;
+
+      document.getElementById('ord_message').innerText = order.raw_message || 'No message';
+      document.getElementById('ord_language').innerText = `Language: ${order.language || 'Unknown'} | Input: ${order.input_type || 'text'}`;
+
+      // Update status selector visibility (hide if already approved/rejected)
+      const statusWrapper = document.getElementById('ord_status_selector_wrapper');
+      if (order.status !== 'new' && order.status !== 'pending') {
+        statusWrapper.classList.add('hidden');
+      } else {
+        statusWrapper.classList.remove('hidden');
+        document.getElementById('ord_payment_status').value = 'paid'; // Default
+      }
+
+      // Render items
+      const itemsBody = document.getElementById('ord_items_body');
+      const items = order.parsed_items || [];
+
+      if (items.length === 0) {
+        itemsBody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-slate-400 text-sm">No items parsed from message</td></tr>';
+        document.getElementById('ord_total').innerText = 'Rs 0';
+      } else {
+        let total = 0;
+        itemsBody.innerHTML = items.map(item => {
+          const lineTotal = (item.price || 0) * (item.quantity || 0);
+          total += lineTotal;
+          return `
+            <tr>
+              <td class="px-4 py-3">
+                <div class="font-medium text-slate-900">${item.product_name || item.name || 'Unknown'}</div>
+                ${item.matched ? '<span class="text-[10px] text-emerald-500 font-bold">✓ Matched</span>' : '<span class="text-[10px] text-amber-500 font-bold">? Unmatched</span>'}
+              </td>
+              <td class="px-4 py-3 text-center text-slate-600 font-medium">${item.quantity || 0}</td>
+              <td class="px-4 py-3 text-right text-slate-500 font-mono">Rs ${(item.price || 0).toLocaleString()}</td>
+              <td class="px-4 py-3 text-right text-slate-900 font-bold font-mono">Rs ${lineTotal.toLocaleString()}</td>
+            </tr>`;
+        }).join('');
+        document.getElementById('ord_total').innerText = `Rs ${total.toLocaleString()}`;
+      }
+
+      // Action buttons
+      const actionsDiv = document.getElementById('orderDetailActions');
+      if (order.status === 'new' || order.status === 'pending') {
+        actionsDiv.innerHTML = `
+          <button onclick="rejectOrder('${order.id}'); closeOrderDetailModal()" class="px-4 py-2 border border-rose-200 text-rose-600 rounded-lg text-sm font-medium hover:bg-rose-50 transition-all flex items-center gap-2">
+            <iconify-icon icon="lucide:x" width="16"></iconify-icon> Reject
+          </button>
+          <button onclick="quickApproveOrder('${order.id}'); closeOrderDetailModal()" class="px-6 py-2 bg-emerald-600 text-white rounded-lg text-sm font-medium hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-200 flex items-center gap-2">
+            <iconify-icon icon="lucide:check" width="16"></iconify-icon> Approve & Create Invoice
+          </button>`;
+      } else {
+        actionsDiv.innerHTML = `
+          <button onclick="closeOrderDetailModal()" class="px-6 py-2 bg-slate-900 text-white rounded-lg text-sm font-medium hover:bg-slate-800 transition-all flex items-center gap-2">
+            Close
+          </button>`;
+      }
+    }
+
+    function closeOrderDetailModal() {
+      document.getElementById('orderDetailModal').classList.add('hidden');
+    }
+
+    async function quickApproveOrder(orderId) {
+      const order = customerOrders.find(o => o.id === orderId);
+      if (!order) return;
+
+      // Calculate total from parsed items matched against products
+      let totalAmount = 0;
+      const finalItems = (order.parsed_items || []).map(item => {
+        const matched = products.find(p =>
+          p.name_en.toLowerCase().includes((item.name || '').toLowerCase()) ||
+          (p.name_ur && p.name_ur.includes(item.name || ''))
+        );
+        const price = matched ? matched.unit_price : (item.price || 0);
+        const lineTotal = price * (item.quantity || 1);
+        totalAmount += lineTotal;
+        return {
+          product_name: matched ? matched.name_en : (item.name || 'Unknown'),
+          product_id: matched ? matched.id : null,
+          quantity: item.quantity || 1,
+          price: price,
+          total: lineTotal,
+          matched: !!matched
+        };
+      });
+
+      try {
+        // Update order status
+        await db.collection('customer_orders').doc(orderId).update({
+          status: 'approved',
+          total_amount: totalAmount,
+          parsed_items: finalItems,
+          approved_at: new Date().toISOString()
+        });
+
+        // Create an invoice from the approved order
+        const paymentStatus = document.getElementById('ord_payment_status').value;
+        const invoiceData = {
+          client_id: null,
+          walkin_name: order.customer_name || 'WhatsApp Customer',
+          status: paymentStatus,
+          total_amount: totalAmount,
+          created_at: new Date().toISOString(),
+          source: 'customer_order',
+          order_id: orderId,
+          items: finalItems
+        };
+        await db.collection('invoices').add(invoiceData);
+
+        // Send WhatsApp notification to admin
+        await sendWhatsAppNotification(
+          `✅ Order APPROVED\n👤 ${order.customer_name}\n📱 ${order.customer_phone}\n💰 Total: Rs ${totalAmount.toLocaleString()}\n📦 ${finalItems.length} item(s)`
+        );
+
+        window.showToast('Order approved & invoice created!', 'success');
+        await fetchOrders();
+      } catch (err) {
+        console.error('Error approving order:', err);
+        window.showToast('Error: ' + err.message, 'error');
+      }
+    }
+
+    async function setPendingOrder(orderId) {
+      try {
+        await db.collection('customer_orders').doc(orderId).update({ status: 'pending' });
+        window.showToast('Order set to pending', 'warning');
+        await fetchOrders();
+      } catch (err) {
+        window.showToast('Error: ' + err.message, 'error');
+      }
+    }
+
+    async function rejectOrder(orderId) {
+      if (!confirm('Are you sure you want to reject this order?')) return;
+      try {
+        await db.collection('customer_orders').doc(orderId).update({
+          status: 'rejected',
+          rejected_at: new Date().toISOString()
+        });
+        window.showToast('Order rejected', 'info');
+        await fetchOrders();
+      } catch (err) {
+        window.showToast('Error: ' + err.message, 'error');
+      }
+    }
+
+    // ==============================
+    //  WHATSAPP NOTIFICATION (FREE)
+    // ==============================
+    function getWhatsAppSettings() {
+      return {
+        phone: localStorage.getItem('wa_phone') || '',
+        apikey: localStorage.getItem('wa_apikey') || ''
+      };
+    }
+
+    function openWhatsAppSettings() {
+      const settings = getWhatsAppSettings();
+      document.getElementById('wa_phone').value = settings.phone;
+      document.getElementById('wa_apikey').value = settings.apikey;
+      document.getElementById('whatsappSettingsModal').classList.remove('hidden');
+    }
+
+    function closeWhatsAppSettings() {
+      document.getElementById('whatsappSettingsModal').classList.add('hidden');
+    }
+
+    async function saveWhatsAppSettings() {
+      const phone = document.getElementById('wa_phone').value.trim();
+      const apikey = document.getElementById('wa_apikey').value.trim();
+      if (!phone || !apikey) { alert('Please fill both fields'); return; }
+      localStorage.setItem('wa_phone', phone);
+      localStorage.setItem('wa_apikey', apikey);
+      // Also save to Firestore so order.html can send notifications
+      try {
+        await db.collection('settings').doc('whatsapp').set({ phone, apikey });
+      } catch (e) { console.warn('Could not sync WhatsApp settings to Firestore:', e); }
+      window.showToast('WhatsApp settings saved!', 'success');
+      closeWhatsAppSettings();
+    }
+
+    async function testWhatsApp() {
+      const phone = document.getElementById('wa_phone').value.trim();
+      const apikey = document.getElementById('wa_apikey').value.trim();
+      if (!phone || !apikey) { alert('Please fill both fields first'); return; }
+      try {
+        await sendWhatsAppMessage(phone, apikey, '🧪 Test from Paint Factory System! If you receive this, WhatsApp notifications are working.');
+        window.showToast('Test message sent! Check WhatsApp.', 'success');
+      } catch (err) {
+        window.showToast('Failed: ' + err.message, 'error');
+      }
+    }
+
+    async function sendWhatsAppMessage(phone, apikey, message) {
+      const encoded = encodeURIComponent(message);
+      const url = `https://api.callmebot.com/whatsapp.php?phone=${phone}&text=${encoded}&apikey=${apikey}`;
+      // CallMeBot requires a simple GET request
+      const response = await fetch(url, { mode: 'no-cors' });
+      // CallMeBot doesn't return proper CORS headers, so we fire-and-forget
+      console.log('WhatsApp message sent (fire-and-forget)');
+    }
+
+    async function sendWhatsAppNotification(message) {
+      const settings = getWhatsAppSettings();
+      if (!settings.phone || !settings.apikey) {
+        console.warn('WhatsApp not configured, skipping notification');
+        return;
+      }
+      try {
+        await sendWhatsAppMessage(settings.phone, settings.apikey, message);
+      } catch (err) {
+        console.error('WhatsApp notification failed:', err);
+      }
+    }
+
+    function copyOrderPageLink() {
+      const baseUrl = window.location.origin;
+      const link = `${baseUrl}/order.html`;
+      navigator.clipboard.writeText(link).then(() => {
+        window.showToast('Order page link copied!', 'success');
+      }).catch(() => {
+        prompt('Copy this link:', link);
+      });
+    }
+
+    // Initialize after DOM loaded to avoid null element errors
+    window.addEventListener('load', () => {
+      try {
+        const billDateInput = document.getElementById('billDate');
+        if (billDateInput) billDateInput.valueAsDate = new Date();
+        if (typeof checkAuth === 'function') checkAuth();
+
+        // Also fetch orders count for badge
+        if (typeof firebase !== 'undefined' && firebase.apps.length > 0) {
+          db.collection('customer_orders').where('status', '==', 'new').get().then(snap => {
+            const badge = document.getElementById('ordersBadge');
+            if (badge && snap.size > 0) {
+              badge.innerText = snap.size;
+              badge.classList.remove('hidden');
+            }
+          }).catch(() => { });
+        }
+      } catch (e) {
+        console.error('Initialization error:', e);
+      }
+    });
+  </script>
+
+</body>
+
+</html>

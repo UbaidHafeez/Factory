@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Your Order — Paint Factory</title>
+    <meta name="description"
+        content="Order paints and supplies from Paint Factory. Send your order via text or voice in Urdu or English.">
+
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <style>
+        :root {
+            --bg: #0b0f1a;
+            --primary: #6366f1;
+            --accent: #22d3ee;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .font-urdu {
+            font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+            line-height: 2.2;
+        }
+
+        /* Professional Animation Engine */
+        @keyframes revealUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(99, 102, 241, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+            }
+        }
+
+        .reveal-up {
+            animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .stagger-1 {
+            animation-delay: 0.1s;
+        }
+
+        .stagger-2 {
+            animation-delay: 0.2s;
+        }
+
+        .stagger-3 {
+            animation-delay: 0.3s;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .voice-glow {
+            animation: pulseGlow 2s infinite;
+        }
+
+        .speech-bar {
+            width: 4px;
+            background: #6366f1;
+            border-radius: 4px;
+            animation: speech-wave 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes speech-wave {
+            from {
+                height: 8px;
+            }
+
+            to {
+                height: 28px;
+            }
+        }
+
+        /* Mobile specific touch targets */
+        @media (max-width: 640px) {
+            .btn-large {
+                min-height: 56px;
+            }
+
+            .input-large {
+                min-height: 52px;
+                font-size: 16px !important;
+            }
+
+            /* Prevents iOS auto-zoom */
+        }
+    </style>
+
+    <script>
+        // Firebase Config (same as admin panel)
+        const firebaseConfig = {
+            apiKey: "AIzaSyA1oDRBTEeAMI8ZIfcQHkCE1eTFQfUz_OA",
+            authDomain: "paint-factory-8ad1c.firebaseapp.com",
+            projectId: "paint-factory-8ad1c",
+            storageBucket: "paint-factory-8ad1c.firebasestorage.app",
+            messagingSenderId: "459354935522",
+            appId: "1:459354935522:web:69e288d709385c50f08ebb",
+            measurementId: "G-Z5BRT5ZZVQ"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+    </script>
+</head>
+
+<body class="min-h-screen text-white overflow-x-hidden">
+
+    <!-- Animated Background -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div
+            class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-indigo-600/20 rounded-full blur-[150px] animate-pulse">
+        </div>
+        <div class="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-cyan-500/15 rounded-full blur-[150px] animate-pulse"
+            style="animation-delay: 3s"></div>
+        <div class="absolute top-[40%] left-[60%] w-[30%] h-[30%] bg-violet-500/10 rounded-full blur-[120px] animate-pulse"
+            style="animation-delay: 1.5s"></div>
+    </div>
+
+    <div class="relative z-10 min-h-screen flex flex-col">
+
+        <header class="px-6 py-8 flex items-center justify-between reveal-up">
+            <div class="flex items-center gap-4">
+                <div
+                    class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-indigo-700 rounded-2xl flex items-center justify-center text-white font-black shadow-2xl shadow-indigo-500/40 text-lg">
+                    PF
+                </div>
+                <div>
+                    <h1 class="font-black text-white tracking-tighter text-lg leading-none">PaintFactory</h1>
+                    <p class="text-[10px] text-indigo-400 font-bold uppercase tracking-widest mt-1">Smart Order System
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1 bg-white/5 p-1.5 rounded-2xl border border-white/10 backdrop-blur-md">
+                <button onclick="setLang('en')" id="btn-lang-en"
+                    class="px-4 py-2 bg-indigo-600 rounded-xl text-xs font-bold text-white transition-all shadow-lg">EN</button>
+                <button onclick="setLang('ur')" id="btn-lang-ur"
+                    class="px-4 py-2 text-slate-400 hover:text-white text-xs font-bold transition-all"
+                    style="font-family: serif">اردو</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex items-center justify-center p-4 pb-20">
+            <div class="w-full max-w-lg">
+
+                <!-- Step 1: Info -->
+                <div id="step-info" class="reveal-up stagger-1 glass-card rounded-[2.5rem] p-8 md:p-10">
+
+                    <!-- Title -->
+                    <div class="text-center mb-10">
+                        <div
+                            class="w-20 h-20 mx-auto bg-gradient-to-br from-indigo-500 to-cyan-400 rounded-3xl flex items-center justify-center mb-6 shadow-2xl shadow-indigo-500/40 transform -rotate-6 hover:rotate-0 transition-transform duration-500">
+                            <iconify-icon icon="lucide:shopping-bag" width="36" class="text-white"></iconify-icon>
+                        </div>
+                        <h2 id="title-text" class="text-3xl font-black text-white tracking-tighter">Place Your Order
+                        </h2>
+                        <p id="subtitle-text" class="text-slate-400 mt-3 font-medium">Fast & Easy Paint Ordering for
+                            Factories</p>
+                    </div>
+
+                    <!-- Customer Info -->
+                    <div class="space-y-5 mb-8">
+                        <div class="space-y-2">
+                            <label id="label-name"
+                                class="text-[11px] font-black uppercase tracking-[0.2em] text-indigo-400/80 ml-1 block">Your
+                                Name</label>
+                            <div class="relative group">
+                                <iconify-icon icon="lucide:user"
+                                    class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-indigo-400 transition-colors"
+                                    width="20"></iconify-icon>
+                                <input type="text" id="customer-name" placeholder="Enter your name"
+                                    class="input-large w-full pl-14 pr-6 py-4 bg-white/5 border border-white/10 rounded-2xl text-white text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/50 transition-all placeholder:text-slate-600">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label id="label-phone"
+                                class="text-[11px] font-black uppercase tracking-[0.2em] text-indigo-400/80 ml-1 block">WhatsApp
+                                Number</label>
+                            <div class="relative group">
+                                <iconify-icon icon="lucide:phone"
+                                    class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-indigo-400 transition-colors"
+                                    width="20"></iconify-icon>
+                                <input type="tel" id="customer-phone" placeholder="03XX-XXXXXXX"
+                                    class="input-large w-full pl-14 pr-6 py-4 bg-white/5 border border-white/10 rounded-2xl text-white text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/50 transition-all placeholder:text-slate-600">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="flex items-center gap-6 my-10 reveal-up stagger-2">
+                        <div class="flex-1 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+                        <span id="label-order"
+                            class="text-[11px] font-black uppercase tracking-[0.3em] text-slate-500 whitespace-nowrap">Your
+                            Order</span>
+                        <div class="flex-1 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+                    </div>
+
+                    <!-- Voice / Text Input Section -->
+                    <div class="space-y-10 reveal-up stagger-3">
+
+                        <!-- Voice Input Button -->
+                        <div class="flex flex-col items-center">
+                            <button id="voiceBtn" onclick="toggleVoiceInput()"
+                                class="relative w-24 h-24 bg-gradient-to-br from-indigo-500 to-indigo-700 rounded-[2rem] flex items-center justify-center text-white shadow-2xl shadow-indigo-500/40 hover:scale-105 active:scale-95 transition-all group voice-glow">
+                                <iconify-icon id="voiceIcon" icon="lucide:mic" width="40"
+                                    class="relative z-10"></iconify-icon>
+                            </button>
+                            <div id="voiceStatusContainer" class="mt-5 text-center px-4">
+                                <p id="voiceStatus" class="text-sm text-slate-400 font-medium">Tap to speak your order
+                                </p>
+                                <div id="speechBars" class="hidden flex items-center justify-center gap-1.5 mt-4 h-8">
+                                    <div class="speech-bar" style="animation-delay: 0.1s"></div>
+                                    <div class="speech-bar" style="animation-delay: 0.2s"></div>
+                                    <div class="speech-bar" style="animation-delay: 0.3s"></div>
+                                    <div class="speech-bar" style="animation-delay: 0.4s"></div>
+                                    <div class="speech-bar" style="animation-delay: 0.5s"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-6">
+                            <div class="flex-1 h-[1px] bg-white/5"></div>
+                            <span id="label-or"
+                                class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-600">OR TYPE</span>
+                            <div class="flex-1 h-[1px] bg-white/5"></div>
+                        </div>
+
+                        <!-- Text Input -->
+                        <div class="space-y-3">
+                            <textarea id="order-message" rows="5" placeholder="Example: 2 gallon weather shield..."
+                                class="w-full px-6 py-5 bg-white/5 border border-white/10 rounded-3xl text-white text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500/50 transition-all placeholder:text-slate-700 resize-none"></textarea>
+                            <div class="flex justify-between items-center px-2">
+                                <p class="text-[10px] text-indigo-400/50 font-black uppercase tracking-widest">Manual
+                                    Entry</p>
+                                <p id="charCount" class="text-[10px] text-slate-600 font-mono">0 characters</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button id="submitBtn" onclick="submitOrder()"
+                        class="w-full mt-10 py-5 bg-gradient-to-r from-indigo-600 to-indigo-800 hover:from-indigo-500 hover:to-indigo-700 text-white rounded-3xl font-black text-base shadow-2xl shadow-indigo-600/40 transition-all active:scale-[0.97] flex items-center justify-center gap-3 group reveal-up stagger-3">
+                        <iconify-icon icon="lucide:arrow-right-circle" width="22"
+                            class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                        <span id="submit-text">Send Order Now</span>
+                    </button>
+
+                    <p class="text-center text-[10px] text-slate-600 mt-6 font-bold uppercase tracking-widest">
+                        <iconify-icon icon="lucide:shield-check" width="14"
+                            class="inline mr-2 text-indigo-500/50"></iconify-icon>
+                        Secure Professional Order System
+                    </p>
+                </div>
+
+                <!-- Step 2: Success -->
+                <div id="step-success" class="hidden glass-card rounded-3xl p-8 md:p-10 shadow-2xl text-center">
+                    <div
+                        class="w-20 h-20 mx-auto bg-emerald-500/20 rounded-full flex items-center justify-center mb-6 success-checkmark">
+                        <iconify-icon icon="lucide:check-circle-2" width="48" class="text-emerald-400"></iconify-icon>
+                    </div>
+                    <h2 id="success-title" class="text-2xl font-bold text-white mb-2">Order Received!</h2>
+                    <p id="success-subtitle" class="text-sm text-slate-400 mb-6">We've received your order. You'll be
+                        notified once it's confirmed.</p>
+                    <div id="success-summary" class="bg-white/5 rounded-xl p-4 border border-white/10 text-left mb-6">
+                        <!-- JS injected -->
+                    </div>
+                    <button onclick="resetForm()"
+                        class="w-full py-3 bg-white/10 hover:bg-white/15 text-white rounded-xl font-medium text-sm transition-all border border-white/10">
+                        Place Another Order
+                    </button>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="px-6 py-4 text-center">
+            <p class="text-[10px] text-slate-600">© Paint Factory Professional System</p>
+        </footer>
+    </div>
+
+    <script>
+        // ==================
+        //  LANGUAGE SYSTEM
+        // ==================
+        let currentLang = 'en';
+        const translations = {
+            en: {
+                title: 'Place Your Order',
+                subtitle: 'Tell us what paint you need. Type or speak!',
+                name: 'Your Name',
+                phone: 'Phone Number (WhatsApp)',
+                order: 'Your Order',
+                or: 'OR TYPE',
+                voiceHint: 'Tap to speak your order',
+                placeholder: 'Example: 2 gallon weather shield, 1 primer, 3 distemper...',
+                submit: 'Send Order',
+                successTitle: 'Order Received!',
+                successMsg: "We've received your order. You'll be notified once it's confirmed.",
+                sending: 'Sending...',
+                listening: 'Listening... Speak now!',
+                stopped: 'Voice stopped. Review your text below.',
+                namePlaceholder: 'Enter your name',
+                phonePlaceholder: '03XX-XXXXXXX'
+            },
+            ur: {
+                title: 'اپنا آرڈر دیں',
+                subtitle: 'بتائیں آپ کو کون سا پینٹ چاہیے۔ لکھیں یا بولیں!',
+                name: 'آپ کا نام',
+                phone: 'فون نمبر (واٹس ایپ)',
+                order: 'آپ کا آرڈر',
+                or: 'یا لکھیں',
+                voiceHint: 'بولنے کے لیے دبائیں',
+                placeholder: 'مثال: 2 گیلن ویدر شیلڈ، 1 پرائمر، 3 ڈسٹمپر...',
+                submit: 'آرڈر بھیجیں',
+                successTitle: 'آرڈر موصول ہو گیا!',
+                successMsg: 'آپ کا آرڈر موصول ہو گیا ہے۔ تصدیق ہونے پر آپ کو بتایا جائے گا۔',
+                sending: 'بھیج رہا ہے...',
+                listening: 'سن رہا ہے... ابھی بولیں!',
+                stopped: 'آواز رک گئی۔ نیچے متن چیک کریں۔',
+                namePlaceholder: 'اپنا نام لکھیں',
+                phonePlaceholder: '03XX-XXXXXXX'
+            }
+        };
+
+        function setLang(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+            document.body.dir = lang === 'ur' ? 'rtl' : 'ltr';
+
+            document.getElementById('title-text').innerText = t.title;
+            document.getElementById('subtitle-text').innerText = t.subtitle;
+            document.getElementById('label-name').innerText = t.name;
+            document.getElementById('label-phone').innerText = t.phone;
+            document.getElementById('label-order').innerText = t.order;
+            document.getElementById('label-or').innerText = t.or;
+            document.getElementById('voiceStatus').innerText = t.voiceHint;
+            document.getElementById('order-message').placeholder = t.placeholder;
+            document.getElementById('submit-text').innerText = t.submit;
+            document.getElementById('customer-name').placeholder = t.namePlaceholder;
+            document.getElementById('customer-phone').placeholder = t.phonePlaceholder;
+
+            // Update language button styles
+            document.getElementById('btn-lang-en').className = lang === 'en'
+                ? 'px-3 py-1.5 bg-white/10 rounded-md text-xs font-medium text-white transition-all'
+                : 'px-3 py-1.5 text-slate-400 hover:text-white text-xs font-medium transition-all';
+            document.getElementById('btn-lang-ur').className = lang === 'ur'
+                ? 'px-3 py-1.5 bg-white/10 rounded-md text-xs font-medium text-white transition-all'
+                : 'px-3 py-1.5 text-slate-400 hover:text-white text-xs font-medium transition-all';
+
+            if (lang === 'ur') {
+                document.getElementById('order-message').classList.add('font-urdu', 'text-right');
+            } else {
+                document.getElementById('order-message').classList.remove('font-urdu', 'text-right');
+            }
+        }
+
+        // ==================
+        //  VOICE INPUT (Speech-to-Text)
+        // ==================
+        let recognition = null;
+        let isListening = false;
+
+        function initSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                document.getElementById('voiceBtn').style.display = 'none';
+                document.getElementById('voiceStatus').innerText = 'Voice input not supported in this browser';
+                return;
+            }
+
+            recognition = new SpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+
+            recognition.onstart = () => {
+                isListening = true;
+                document.getElementById('voiceBtn').classList.add('recording-active', 'from-red-500', 'to-red-600');
+                document.getElementById('voiceBtn').classList.remove('from-indigo-500', 'to-violet-600');
+                document.getElementById('voiceIcon').setAttribute('icon', 'lucide:mic-off');
+                document.getElementById('voicePulse').classList.remove('hidden');
+                document.getElementById('speechBars').classList.remove('hidden');
+                document.getElementById('voiceStatus').innerText = translations[currentLang].listening;
+            };
+
+            recognition.onresult = (event) => {
+                let finalTranscript = '';
+                let interimTranscript = '';
+
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript += transcript + ' ';
+                    } else {
+                        interimTranscript += transcript;
+                    }
+                }
+
+                const textarea = document.getElementById('order-message');
+                const existing = textarea.getAttribute('data-final') || '';
+                textarea.setAttribute('data-final', existing + finalTranscript);
+                textarea.value = (existing + finalTranscript + interimTranscript).trim();
+                updateCharCount();
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech error:', event.error);
+                stopVoice();
+                if (event.error === 'not-allowed') {
+                    document.getElementById('voiceStatus').innerText = 'Microphone access denied. Please allow in browser settings.';
+                }
+            };
+
+            recognition.onend = () => {
+                if (isListening) {
+                    // Auto-restart if user didn't manually stop
+                    try { recognition.start(); } catch (e) { stopVoice(); }
+                }
+            };
+        }
+
+        function toggleVoiceInput() {
+            if (isListening) {
+                stopVoice();
+            } else {
+                startVoice();
+            }
+        }
+
+        function startVoice() {
+            if (!recognition) initSpeechRecognition();
+            if (!recognition) return;
+
+            // Set language based on current selection
+            recognition.lang = currentLang === 'ur' ? 'ur-PK' : 'en-US';
+            document.getElementById('order-message').setAttribute('data-final', document.getElementById('order-message').value);
+
+            try {
+                recognition.start();
+            } catch (e) {
+                console.error('Could not start recognition:', e);
+            }
+        }
+
+        function stopVoice() {
+            isListening = false;
+            if (recognition) {
+                try { recognition.stop(); } catch (e) { }
+            }
+            document.getElementById('voiceBtn').classList.remove('recording-active', 'from-red-500', 'to-red-600');
+            document.getElementById('voiceBtn').classList.add('from-indigo-500', 'to-violet-600');
+            document.getElementById('voiceIcon').setAttribute('icon', 'lucide:mic');
+            document.getElementById('voicePulse').classList.add('hidden');
+            document.getElementById('speechBars').classList.add('hidden');
+            document.getElementById('voiceStatus').innerText = translations[currentLang].stopped;
+        }
+
+        // ==================
+        //  TEXT HELPERS
+        // ==================
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('order-message').addEventListener('input', updateCharCount);
+            initSpeechRecognition();
+        });
+
+        function updateCharCount() {
+            const len = document.getElementById('order-message').value.length;
+            document.getElementById('charCount').innerText = `${len} characters`;
+        }
+
+        // ==================
+        //  ORDER PARSING
+        // ==================
+        function parseOrderMessage(text, productList) {
+            if (!text || !text.trim()) return [];
+
+            const items = [];
+            const lines = text.split(/[\n,;۔،]+/).map(l => l.trim()).filter(l => l.length > 1);
+
+            // Levenshtein distance for fuzzy matching
+            const levenshtein = (a, b) => {
+                const matrix = [];
+                for (let i = 0; i <= b.length; i++) matrix[i] = [i];
+                for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+                for (let i = 1; i <= b.length; i++) {
+                    for (let j = 1; j <= a.length; j++) {
+                        matrix[i][j] = b[i - 1] === a[j - 1]
+                            ? matrix[i - 1][j - 1]
+                            : Math.min(matrix[i - 1][j - 1] + 1, matrix[i][j - 1] + 1, matrix[i - 1][j] + 1);
+                    }
+                }
+                return matrix[b.length][a.length];
+            };
+
+            // Normalize text for Urdu matching
+            const normalize = (s) => {
+                if (!s) return '';
+                return s.toLowerCase()
+                    .replace(/[\u0643\u06AA]/g, '\u06a9')
+                    .replace(/[\u064a\u0649\u0626]/g, '\u06cc')
+                    .replace(/[\u0647\u0629]/g, '\u06c1')
+                    .replace(/[^\s\w\d\u0600-\u06FF]/g, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            };
+
+            for (const line of lines) {
+                // Try to extract quantity + product name
+                const qtyMatch = line.match(/^(\d+)\s*(.+)/);
+                const reverseQtyMatch = line.match(/(.+?)\s+(\d+)$/);
+
+                let qty = 1;
+                let rawName = line;
+
+                if (qtyMatch) {
+                    qty = parseInt(qtyMatch[1], 10);
+                    rawName = qtyMatch[2].trim();
+                } else if (reverseQtyMatch) {
+                    qty = parseInt(reverseQtyMatch[2], 10);
+                    rawName = reverseQtyMatch[1].trim();
+                }
+
+                if (rawName.length < 2) continue;
+
+                // Try to match against product list
+                const normalizedSearch = normalize(rawName);
+                let bestMatch = null;
+                let bestScore = Infinity;
+
+                for (const product of productList) {
+                    const nameEn = normalize(product.name_en || '');
+                    const nameUr = normalize(product.name_ur || '');
+
+                    // Exact substring match
+                    if (nameEn.includes(normalizedSearch) || normalizedSearch.includes(nameEn) ||
+                        nameUr.includes(normalizedSearch) || normalizedSearch.includes(nameUr)) {
+                        bestMatch = product;
+                        bestScore = 0;
+                        break;
+                    }
+
+                    // Word overlap matching
+                    const searchWords = normalizedSearch.split(/\s+/).filter(w => w.length >= 2);
+                    const enWords = nameEn.split(/\s+/).filter(w => w.length >= 2);
+                    const urWords = nameUr.split(/\s+/).filter(w => w.length >= 2);
+
+                    const enOverlap = searchWords.filter(sw => enWords.some(ew => ew.includes(sw) || sw.includes(ew))).length;
+                    const urOverlap = searchWords.filter(sw => urWords.some(uw => uw.includes(sw) || sw.includes(uw))).length;
+
+                    if (enOverlap > 0 || urOverlap > 0) {
+                        const score = Math.max(enOverlap, urOverlap);
+                        if (score > 0 && (bestMatch === null || score > (Infinity - bestScore))) {
+                            bestMatch = product;
+                            bestScore = 1;
+                        }
+                    }
+
+                    // Fuzzy match (Levenshtein)
+                    if (!bestMatch && normalizedSearch.length > 3) {
+                        const distEn = levenshtein(nameEn, normalizedSearch);
+                        const distUr = levenshtein(nameUr, normalizedSearch);
+                        const minDist = Math.min(distEn, distUr);
+                        if (minDist <= 3 && minDist < bestScore) {
+                            bestMatch = product;
+                            bestScore = minDist;
+                        }
+                    }
+                }
+
+                items.push({
+                    name: rawName,
+                    quantity: qty,
+                    product_name: bestMatch ? bestMatch.name_en : rawName,
+                    product_id: bestMatch ? bestMatch.id : null,
+                    price: bestMatch ? bestMatch.unit_price : 0,
+                    matched: !!bestMatch
+                });
+            }
+
+            return items;
+        }
+
+        // ==================
+        //  SUBMIT ORDER
+        // ==================
+        async function submitOrder() {
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const message = document.getElementById('order-message').value.trim();
+
+            if (!name) { alert(currentLang === 'ur' ? 'نام درج کریں' : 'Please enter your name'); return; }
+            if (!phone) { alert(currentLang === 'ur' ? 'فون نمبر درج کریں' : 'Please enter your phone number'); return; }
+            if (!message) { alert(currentLang === 'ur' ? 'آرڈر کا پیغام لکھیں یا بولیں' : 'Please enter your order (type or speak)'); return; }
+
+            const btn = document.getElementById('submitBtn');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<iconify-icon icon="lucide:loader-2" width="18" class="animate-spin"></iconify-icon> <span>${translations[currentLang].sending}</span>`;
+            btn.disabled = true;
+
+            try {
+                // Fetch product list for matching
+                const prodSnap = await db.collection('products').get();
+                const productList = prodSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                // Parse the message into items
+                const parsedItems = parseOrderMessage(message, productList);
+
+                // Calculate total
+                let totalAmount = 0;
+                parsedItems.forEach(item => {
+                    totalAmount += (item.price || 0) * (item.quantity || 1);
+                });
+
+                // Detect language
+                const hasUrdu = /[\u0600-\u06FF]/.test(message);
+                const language = hasUrdu ? 'Urdu' : 'English';
+
+                // Save to Firestore
+                const orderData = {
+                    customer_name: name,
+                    customer_phone: phone,
+                    raw_message: message,
+                    parsed_items: parsedItems,
+                    total_amount: totalAmount,
+                    language: language,
+                    input_type: document.getElementById('order-message').getAttribute('data-final') ? 'voice' : 'text',
+                    status: 'new',
+                    created_at: new Date().toISOString()
+                };
+
+                await db.collection('customer_orders').add(orderData);
+
+                // Send WhatsApp notification to admin (if configured in admin panel via Firestore)
+                try {
+                    const settingsDoc = await db.collection('settings').doc('whatsapp').get();
+                    if (settingsDoc.exists) {
+                        const waSettings = settingsDoc.data();
+                        if (waSettings.phone && waSettings.apikey) {
+                            const waMsg = `🆕 NEW ORDER!\n👤 ${name}\n📱 ${phone}\n📝 ${message.substring(0, 100)}\n📦 ${parsedItems.length} item(s)\n💰 Est. Rs ${totalAmount.toLocaleString()}`;
+                            const waUrl = `https://api.callmebot.com/whatsapp.php?phone=${waSettings.phone}&text=${encodeURIComponent(waMsg)}&apikey=${waSettings.apikey}`;
+                            fetch(waUrl, { mode: 'no-cors' }).catch(() => { });
+                        }
+                    }
+                } catch (e) {
+                    console.warn('WhatsApp notification skipped:', e);
+                }
+
+                // Show success screen
+                showSuccess(name, parsedItems, totalAmount);
+
+            } catch (err) {
+                console.error('Order submission error:', err);
+                alert('Failed to submit order: ' + err.message);
+            } finally {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            }
+        }
+
+        function showSuccess(name, items, total) {
+            document.getElementById('step-info').classList.add('hidden');
+            document.getElementById('step-success').classList.remove('hidden');
+
+            document.getElementById('success-title').innerText = translations[currentLang].successTitle;
+            document.getElementById('success-subtitle').innerText = translations[currentLang].successMsg;
+
+            const summary = document.getElementById('success-summary');
+            summary.innerHTML = `
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center">
+            <iconify-icon icon="lucide:user" width="18" class="text-indigo-400"></iconify-icon>
+          </div>
+          <div>
+            <p class="font-bold text-white text-sm">${name}</p>
+            <p class="text-xs text-slate-400">${document.getElementById('customer-phone').value}</p>
+          </div>
+        </div>
+        <div class="space-y-2">
+          ${items.map(item => `
+            <div class="flex justify-between items-center py-1.5 border-b border-white/5 last:border-0">
+              <div>
+                <span class="text-sm text-slate-300">${item.product_name || item.name}</span>
+                <span class="text-xs text-slate-500 ml-2">×${item.quantity}</span>
+                ${item.matched ? '<iconify-icon icon="lucide:check-circle-2" width="12" class="text-emerald-400 ml-1 inline"></iconify-icon>' : ''}
+              </div>
+              ${item.price ? `<span class="text-xs font-mono text-slate-400">Rs ${(item.price * item.quantity).toLocaleString()}</span>` : ''}
+            </div>
+          `).join('')}
+        </div>
+        ${total > 0 ? `
+          <div class="flex justify-between items-center mt-4 pt-3 border-t border-white/10">
+            <span class="text-sm font-bold text-slate-300">Estimated Total</span>
+            <span class="text-lg font-bold text-indigo-400 font-mono">Rs ${total.toLocaleString()}</span>
+          </div>
+        ` : ''}
+      `;
+        }
+
+        function resetForm() {
+            document.getElementById('step-success').classList.add('hidden');
+            document.getElementById('step-info').classList.remove('hidden');
+            document.getElementById('customer-name').value = '';
+            document.getElementById('customer-phone').value = '';
+            document.getElementById('order-message').value = '';
+            document.getElementById('order-message').removeAttribute('data-final');
+            updateCharCount();
+        }
+    </script>
+
+</body>
+
+</html>
